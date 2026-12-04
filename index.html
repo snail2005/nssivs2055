@@ -6403,10 +6403,11 @@
           appId: "1:346135752968:web:6035f0ef48bc949c4f7cbd",
           measurementId: "G-X5TQBBQQRD"
         };
+        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_4UH4YB5bme17K1zMieOUfagOS4dvbD1OyiVQMo8sYHyRj7or0IQVA-NdcbV5qVzg/exec';
 
         const cloudConfig = reactive({
-          appsScriptUrl: '',
-          parentFolderId: '',
+          appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
+          parentFolderId: '1nRboNwCUp0J1YXBtIXBOlB6U7JUoDv5g',
           indoorFolderName: '內掃檢查',
           outdoorFolderName: '外掃檢查',
           firebaseConfig: { ...DEFAULT_FIREBASE_CONFIG },
@@ -6641,6 +6642,12 @@ function getOrCreateSubFolder_(parent, folderName) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.cloudConfig) {
               Object.assign(cloudConfig, parsed.cloudConfig);
+              if (!cloudConfig.appsScriptUrl) {
+                cloudConfig.appsScriptUrl = DEFAULT_APPS_SCRIPT_URL;
+              }
+              if (!cloudConfig.parentFolderId) {
+                cloudConfig.parentFolderId = '1nRboNwCUp0J1YXBtIXBOlB6U7JUoDv5g';
+              }
               if (!cloudConfig.firebaseConfig || !cloudConfig.firebaseConfig.databaseURL) {
                 cloudConfig.firebaseConfig = { ...DEFAULT_FIREBASE_CONFIG };
               }
