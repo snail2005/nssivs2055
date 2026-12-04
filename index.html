@@ -6416,7 +6416,7 @@
           indoorFolderName: '內掃檢查',
           outdoorFolderName: '外掃檢查',
           firebaseConfig: { ...DEFAULT_FIREBASE_CONFIG },
-          firebaseSyncPath: 'weijiu_dijia/shared_state'
+          firebaseSyncPath: 'ssivs-5f842'
         });
 
         const firebaseConfigInput = ref(JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2));
@@ -6494,7 +6494,7 @@ function getOrCreateSubFolder_(parent, folderName) {
               indoorFolderName: cloudConfig.indoorFolderName || '內掃檢查',
               outdoorFolderName: cloudConfig.outdoorFolderName || '外掃檢查',
               firebaseConfig: cloudConfig.firebaseConfig || null,
-              firebaseSyncPath: cloudConfig.firebaseSyncPath || 'weijiu_dijia/shared_state'
+              firebaseSyncPath: cloudConfig.firebaseSyncPath || 'ssivs-5f842'
             };
             const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
             return `${baseUrl}#sync=${encoded}`;
@@ -6650,6 +6650,9 @@ function getOrCreateSubFolder_(parent, folderName) {
               if (!cloudConfig.firebaseConfig || !cloudConfig.firebaseConfig.databaseURL) {
                 cloudConfig.firebaseConfig = { ...DEFAULT_FIREBASE_CONFIG };
               }
+              if (!cloudConfig.firebaseSyncPath || cloudConfig.firebaseSyncPath === 'weijiu_dijia/shared_state') {
+                cloudConfig.firebaseSyncPath = 'ssivs-5f842';
+              }
               if (cloudConfig.firebaseConfig) {
                 firebaseConfigInput.value = JSON.stringify(cloudConfig.firebaseConfig, null, 2);
               }
@@ -6686,7 +6689,7 @@ function getOrCreateSubFolder_(parent, folderName) {
           const cfg = cloudConfig.firebaseConfig;
           if (!cfg || !cfg.databaseURL) return '';
           const base = String(cfg.databaseURL).replace(/\/+$/, '');
-          const cleanPath = String(cloudConfig.firebaseSyncPath || 'weijiu_dijia/shared_state').replace(/^\/+|\/+$/g, '');
+          const cleanPath = String(cloudConfig.firebaseSyncPath || 'ssivs-5f842').replace(/^\/+|\/+$/g, '');
           return `${base}/${cleanPath}.json`;
         }
 
