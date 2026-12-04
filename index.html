@@ -6399,6 +6399,9 @@
         // =====================================================================
         // Google Apps Script 照片歸檔與 Firebase 跨裝置同步狀態與函式
         // =====================================================================
+        const DEFAULT_GAS_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5OKaYTaO9UDO4BPaanZxj-96S5f4pwNGur9jAivL5i-6JWZ1jC1dUy9hHT9Fy3z4V/exec';
+        const DEFAULT_DRIVE_PARENT_FOLDER_ID = '1nRboNwCUp0J1YXBtIXBOlB6U7JUoDv5g';
+
         const DEFAULT_FIREBASE_CONFIG = {
           apiKey: "AIzaSyCHLaX7w1K6lIqeAha-Gsk84QkMrBdMao0",
           authDomain: "ssivs-5f842.firebaseapp.com",
@@ -6411,8 +6414,8 @@
         };
 
         const cloudConfig = reactive({
-          appsScriptUrl: '',
-          parentFolderId: '',
+          appsScriptUrl: DEFAULT_GAS_APPS_SCRIPT_URL,
+          parentFolderId: DEFAULT_DRIVE_PARENT_FOLDER_ID,
           indoorFolderName: '內掃檢查',
           outdoorFolderName: '外掃檢查',
           firebaseConfig: { ...DEFAULT_FIREBASE_CONFIG },
@@ -6647,6 +6650,12 @@ function getOrCreateSubFolder_(parent, folderName) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.cloudConfig) {
               Object.assign(cloudConfig, parsed.cloudConfig);
+              if (!cloudConfig.appsScriptUrl) {
+                cloudConfig.appsScriptUrl = DEFAULT_GAS_APPS_SCRIPT_URL;
+              }
+              if (!cloudConfig.parentFolderId) {
+                cloudConfig.parentFolderId = DEFAULT_DRIVE_PARENT_FOLDER_ID;
+              }
               if (!cloudConfig.firebaseConfig || !cloudConfig.firebaseConfig.databaseURL) {
                 cloudConfig.firebaseConfig = { ...DEFAULT_FIREBASE_CONFIG };
               }
