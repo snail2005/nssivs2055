@@ -6399,18 +6399,29 @@
         // =====================================================================
         // Google Apps Script 照片歸檔與 Firebase 跨裝置同步狀態與函式
         // =====================================================================
+        const DEFAULT_FIREBASE_CONFIG = {
+          apiKey: "AIzaSyCHLaX7w1K6lIqeAha-Gsk84QkMrBdMao0",
+          authDomain: "ssivs-5f842.firebaseapp.com",
+          databaseURL: "https://ssivs-5f842-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "ssivs-5f842",
+          storageBucket: "ssivs-5f842.firebasestorage.app",
+          messagingSenderId: "346135752968",
+          appId: "1:346135752968:web:6035f0ef48bc949c4f7cbd",
+          measurementId: "G-X5TQBBQQRD"
+        };
+
         const cloudConfig = reactive({
           appsScriptUrl: '',
           parentFolderId: '',
           indoorFolderName: '內掃檢查',
           outdoorFolderName: '外掃檢查',
-          firebaseConfig: null,
+          firebaseConfig: { ...DEFAULT_FIREBASE_CONFIG },
           firebaseSyncPath: 'weijiu_dijia/shared_state'
         });
 
-        const firebaseConfigInput = ref('');
+        const firebaseConfigInput = ref(JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2));
         const syncStatus = ref('local'); // local | connecting | syncing | synced | error
-        const syncProvider = ref('local'); // local | gas | firebase
+        const syncProvider = ref('firebase'); // local | gas | firebase
         const lastSyncedTimestamp = ref(0);
         const syncErrorDetail = ref('');
         const showAppsScriptCode = ref(false);
@@ -6636,6 +6647,9 @@ function getOrCreateSubFolder_(parent, folderName) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.cloudConfig) {
               Object.assign(cloudConfig, parsed.cloudConfig);
+              if (!cloudConfig.firebaseConfig || !cloudConfig.firebaseConfig.databaseURL) {
+                cloudConfig.firebaseConfig = { ...DEFAULT_FIREBASE_CONFIG };
+              }
               if (cloudConfig.firebaseConfig) {
                 firebaseConfigInput.value = JSON.stringify(cloudConfig.firebaseConfig, null, 2);
               }
