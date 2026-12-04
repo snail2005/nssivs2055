@@ -337,12 +337,6 @@
               歡迎來到校園環境巡檢與成績查詢平台！請依您的身份選擇下方功能：衛糾隊員可進行現場評分與照片佐證，各班級可查詢當日分數明細，衛生組管理人員可檢視報表、週排名與系統設定。
             </p>
           </div>
-          <div class="px-4 py-3 rounded-2xl bg-muji-bg border border-muji-border text-xs font-bold text-muji-text shrink-0 space-y-1">
-            <div class="text-muji-muted">今日評分進度</div>
-            <div class="text-lg font-black text-muji-sageDark">
-              {{ todayCompletedCount }} / {{ (inspectionTargets || []).length }} <span class="text-xs font-bold">區已完成</span>
-            </div>
-          </div>
         </div>
 
         <!-- 三大功能選項卡片 -->
@@ -6399,9 +6393,6 @@
         // =====================================================================
         // Google Apps Script 照片歸檔與 Firebase 跨裝置同步狀態與函式
         // =====================================================================
-        const DEFAULT_GAS_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5OKaYTaO9UDO4BPaanZxj-96S5f4pwNGur9jAivL5i-6JWZ1jC1dUy9hHT9Fy3z4V/exec';
-        const DEFAULT_DRIVE_PARENT_FOLDER_ID = '1nRboNwCUp0J1YXBtIXBOlB6U7JUoDv5g';
-
         const DEFAULT_FIREBASE_CONFIG = {
           apiKey: "AIzaSyCHLaX7w1K6lIqeAha-Gsk84QkMrBdMao0",
           authDomain: "ssivs-5f842.firebaseapp.com",
@@ -6414,8 +6405,8 @@
         };
 
         const cloudConfig = reactive({
-          appsScriptUrl: DEFAULT_GAS_APPS_SCRIPT_URL,
-          parentFolderId: DEFAULT_DRIVE_PARENT_FOLDER_ID,
+          appsScriptUrl: '',
+          parentFolderId: '',
           indoorFolderName: '內掃檢查',
           outdoorFolderName: '外掃檢查',
           firebaseConfig: { ...DEFAULT_FIREBASE_CONFIG },
@@ -6650,12 +6641,6 @@ function getOrCreateSubFolder_(parent, folderName) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.cloudConfig) {
               Object.assign(cloudConfig, parsed.cloudConfig);
-              if (!cloudConfig.appsScriptUrl) {
-                cloudConfig.appsScriptUrl = DEFAULT_GAS_APPS_SCRIPT_URL;
-              }
-              if (!cloudConfig.parentFolderId) {
-                cloudConfig.parentFolderId = DEFAULT_DRIVE_PARENT_FOLDER_ID;
-              }
               if (!cloudConfig.firebaseConfig || !cloudConfig.firebaseConfig.databaseURL) {
                 cloudConfig.firebaseConfig = { ...DEFAULT_FIREBASE_CONFIG };
               }
