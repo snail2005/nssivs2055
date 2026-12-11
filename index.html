@@ -3072,17 +3072,31 @@
             <div
               v-for="(member, mIdx) in (teamMembers || [])"
               :key="member.id"
-              class="p-4 rounded-2xl bg-muji-bg/60 border border-muji-border space-y-3">
+              :draggable="true"
+              @dragstart="onMemberDragStart(mIdx, $event)"
+              @dragover.prevent="onMemberDragOver(mIdx)"
+              @dragleave="onMemberDragLeave(mIdx)"
+              @drop.prevent="onMemberDrop(mIdx)"
+              @dragend="onMemberDragEnd"
+              :class="[
+                'p-4 rounded-2xl bg-muji-bg/60 border space-y-3 transition-all',
+                dragOverMemberIdx === mIdx ? 'border-muji-sage ring-2 ring-muji-sage/30 bg-emerald-50/40' : 'border-muji-border',
+                draggingMemberIdx === mIdx ? 'opacity-55 scale-[0.99]' : ''
+              ]">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span
-                    title="衛糾人員序號"
-                    class="w-6 h-6 rounded-full bg-muji-sage text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
+                    title="衛糾人員序號（可直接拖曳卡片或點擊右方按鈕調整順序）"
+                    class="w-6 h-6 rounded-full bg-muji-sage text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs cursor-grab active:cursor-grabbing">
                     {{ mIdx + 1 }}
                   </span>
                   <input
                     v-model="member.name"
                     type="text"
+                    @focus="isEditingTeamMemberField = true"
+                    @input="onTeamMemberFieldEdited(member)"
+                    @blur="onTeamMemberFieldBlur(member)"
+                    @keydown.enter.prevent="$event.target.blur()"
                     class="w-24 px-2 py-1 rounded-lg bg-white border border-muji-border text-sm font-black text-muji-text" />
                   <span class="px-2 py-0.5 rounded-lg bg-white border border-muji-border text-[11px] font-bold text-muji-muted">{{ member.role }}</span>
                 </div>
@@ -3094,6 +3108,9 @@
                       v-model="member.pin"
                       type="text"
                       maxlength="4"
+                      @focus="isEditingTeamMemberField = true"
+                      @input="onTeamMemberFieldEdited(member)"
+                      @blur="onTeamMemberFieldBlur(member)"
                       class="w-16 px-2 py-1 rounded-lg bg-white border border-muji-border font-black text-center text-muji-text" />
                   </label>
                   <label class="flex items-center gap-1 font-bold text-muji-muted">
@@ -3103,6 +3120,9 @@
                       type="number"
                       step="0.5"
                       min="0"
+                      @focus="isEditingTeamMemberField = true"
+                      @input="onTeamMemberFieldEdited(member)"
+                      @blur="onTeamMemberFieldBlur(member)"
                       class="w-16 px-2 py-1 rounded-lg bg-white border border-muji-border font-black text-center text-muji-sage" />
                   </label>
                 </div>
@@ -3115,7 +3135,36 @@
                   </span>
                   <span v-else>尚未選擇班級</span>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <!-- 位置與序號調整控制組 -->
+                  <div class="inline-flex items-center gap-1 px-1.5 py-1 rounded-xl bg-white border border-muji-border" title="調整衛糾人員排序位置">
+                    <button
+                      type="button"
+                      :disabled="mIdx === 0"
+                      @click="moveTeamMemberOrder(mIdx, mIdx - 1)"
+                      title="往前移動一位（序號 -1）"
+                      class="w-6 h-6 rounded-lg hover:bg-muji-bg disabled:opacity-35 disabled:cursor-not-allowed text-muji-text flex items-center justify-center transition">
+                      <lucide-icon name="chevron-up" class="w-3.5 h-3.5"></lucide-icon>
+                    </button>
+                    <select
+                      :value="mIdx + 1"
+                      @change="moveTeamMemberOrder(mIdx, Number($event.target.value) - 1)"
+                      title="直接指定排在第幾位"
+                      class="bg-muji-bg rounded-md px-1 py-0.5 text-[11px] font-black text-muji-sageDark focus:outline-none cursor-pointer">
+                      <option v-for="pos in (teamMembers || []).length" :key="pos" :value="pos">
+                        第{{ pos }}位
+                      </option>
+                    </select>
+                    <button
+                      type="button"
+                      :disabled="mIdx === (teamMembers || []).length - 1"
+                      @click="moveTeamMemberOrder(mIdx, mIdx + 1)"
+                      title="往後移動一位（序號 +1）"
+                      class="w-6 h-6 rounded-lg hover:bg-muji-bg disabled:opacity-35 disabled:cursor-not-allowed text-muji-text flex items-center justify-center transition">
+                      <lucide-icon name="chevron-down" class="w-3.5 h-3.5"></lucide-icon>
+                    </button>
+                  </div>
+
                   <button
                     type="button"
                     @click="editingAssignedMemberId = editingAssignedMemberId === member.id ? null : member.id"
@@ -5520,6 +5569,82 @@
         });
         const editingAssignedMemberId = ref(null);
         const assignFilterKeyword = ref('');
+        const isEditingTeamMemberField = ref(false);
+        const hasPendingLocalSettings = ref(false);
+        const draggingMemberIdx = ref(null);
+        const dragOverMemberIdx = ref(null);
+
+        function normalizeTeamMembersSortOrder() {
+          const list = teamMembers.value || [];
+          list.forEach((m, idx) => {
+            if (m) m.sortOrder = idx + 1;
+          });
+        }
+
+        function moveTeamMemberOrder(fromIndex, toIndex) {
+          const list = teamMembers.value || [];
+          const targetIdx = Math.max(0, Math.min(list.length - 1, Number(toIndex)));
+          if (fromIndex === targetIdx || fromIndex < 0 || fromIndex >= list.length) return;
+          const [moved] = list.splice(fromIndex, 1);
+          list.splice(targetIdx, 0, moved);
+          normalizeTeamMembersSortOrder();
+          settingsUpdatedAt.value = Date.now();
+          hasPendingLocalSettings.value = true;
+          scheduleSyncPush();
+          showToast(`已將「${moved.name}」調整至第 ${targetIdx + 1} 順位。`, 'info', 1800);
+        }
+
+        function onMemberDragStart(idx, event) {
+          draggingMemberIdx.value = idx;
+          if (event && event.dataTransfer) {
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', String(idx));
+          }
+        }
+
+        function onMemberDragOver(idx) {
+          if (draggingMemberIdx.value === null || draggingMemberIdx.value === idx) return;
+          dragOverMemberIdx.value = idx;
+        }
+
+        function onMemberDragLeave(idx) {
+          if (dragOverMemberIdx.value === idx) {
+            dragOverMemberIdx.value = null;
+          }
+        }
+
+        function onMemberDrop(toIdx) {
+          const fromIdx = draggingMemberIdx.value;
+          draggingMemberIdx.value = null;
+          dragOverMemberIdx.value = null;
+          if (fromIdx === null || fromIdx === toIdx) return;
+          moveTeamMemberOrder(fromIdx, toIdx);
+        }
+
+        function onMemberDragEnd() {
+          draggingMemberIdx.value = null;
+          dragOverMemberIdx.value = null;
+        }
+
+        function onTeamMemberFieldEdited(member) {
+          if (member) {
+            member.updatedAt = Date.now();
+          }
+          settingsUpdatedAt.value = Date.now();
+          hasPendingLocalSettings.value = true;
+          scheduleSyncPush();
+        }
+
+        function onTeamMemberFieldBlur(member) {
+          isEditingTeamMemberField.value = false;
+          if (member && typeof member.name === 'string') {
+            member.name = member.name.trim() || member.name;
+            member.updatedAt = Date.now();
+          }
+          settingsUpdatedAt.value = Date.now();
+          hasPendingLocalSettings.value = true;
+          pushToCloud();
+        }
 
         function addTeamMember() {
           const name = String(newMemberForm.name || '').trim();
@@ -5538,8 +5663,10 @@
             role: newMemberForm.role || '衛糾隊員',
             pin,
             serviceHours: 0,
-            assignedTargets: []
+            assignedTargets: [],
+            sortOrder: (teamMembers.value || []).length + 1
           });
+          normalizeTeamMembersSortOrder();
           newMemberForm.name = '';
           newMemberForm.pin = '';
           settingsUpdatedAt.value = Date.now();
@@ -5553,6 +5680,7 @@
             message: `確定要將「${member.name}」從衛糾名單移除嗎？`,
             onConfirm: () => {
               teamMembers.value = (teamMembers.value || []).filter(m => m.id !== member.id);
+              normalizeTeamMembersSortOrder();
               settingsUpdatedAt.value = Date.now();
               scheduleSyncPush();
               showToast(`已移除「${member.name}」。`, 'info');
@@ -6885,9 +7013,15 @@ function getOrCreateSubFolder_(parent, folderName) {
           if (Array.isArray(state.deletedRecordIds)) {
             deletedRecordIds.value = Array.from(new Set([...deletedRecordIds.value, ...state.deletedRecordIds]));
           }
-          if (Number(state.settingsUpdatedAt || 0) >= Number(settingsUpdatedAt.value || 0)) {
+          const canApplyRemoteSettings = !isEditingTeamMemberField.value && !hasPendingLocalSettings.value;
+          if (canApplyRemoteSettings && Number(state.settingsUpdatedAt || 0) > Number(settingsUpdatedAt.value || 0)) {
             if (Array.isArray(state.teamMembers) && state.teamMembers.length > 0) {
-              teamMembers.value = state.teamMembers;
+              const sortedMembers = [...state.teamMembers];
+              if (sortedMembers.some(m => Number.isFinite(Number(m?.sortOrder)))) {
+                sortedMembers.sort((a, b) => Number(a?.sortOrder ?? 9999) - Number(b?.sortOrder ?? 9999));
+              }
+              teamMembers.value = sortedMembers;
+              normalizeTeamMembersSortOrder();
             }
             if (Array.isArray(state.checklistRules) && state.checklistRules.length > 0) {
               checklistRules.value = state.checklistRules;
@@ -7042,6 +7176,7 @@ function getOrCreateSubFolder_(parent, folderName) {
             });
             if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
             saveStateToLocalStorage();
+            hasPendingLocalSettings.value = false;
             syncStatus.value = 'synced';
             lastSyncedTimestamp.value = Date.now();
             return true;
@@ -7095,6 +7230,7 @@ function getOrCreateSubFolder_(parent, folderName) {
               });
               const data = await res.json();
               if (data && data.status === 'ok') {
+                hasPendingLocalSettings.value = false;
                 syncStatus.value = 'synced';
                 lastSyncedTimestamp.value = Date.now();
                 return true;
@@ -7246,7 +7382,7 @@ function getOrCreateSubFolder_(parent, folderName) {
           }, 30000);
 
           setInterval(() => {
-            if (getFirebaseRestEndpoint() && syncStatus.value !== 'syncing') {
+            if (getFirebaseRestEndpoint() && syncStatus.value !== 'syncing' && !isEditingTeamMemberField.value && !hasPendingLocalSettings.value) {
               syncWithFirebaseRest();
             }
           }, 15000);
@@ -7434,6 +7570,17 @@ function getOrCreateSubFolder_(parent, folderName) {
           newMemberForm,
           addTeamMember,
           confirmRemoveMember,
+          draggingMemberIdx,
+          dragOverMemberIdx,
+          moveTeamMemberOrder,
+          onMemberDragStart,
+          onMemberDragOver,
+          onMemberDragLeave,
+          onMemberDrop,
+          onMemberDragEnd,
+          isEditingTeamMemberField,
+          onTeamMemberFieldEdited,
+          onTeamMemberFieldBlur,
           editingAssignedMemberId,
           assignFilterKeyword,
           getExcludedTargetCountForMember,
