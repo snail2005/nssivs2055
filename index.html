@@ -3070,11 +3070,16 @@
           <!-- 衛糾人員與負責區域設定卡片列表（獨立區塊，不包含班級查詢帳號設定） -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div
-              v-for="member in (teamMembers || [])"
+              v-for="(member, mIdx) in (teamMembers || [])"
               :key="member.id"
               class="p-4 rounded-2xl bg-muji-bg/60 border border-muji-border space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
+                  <span
+                    title="衛糾人員序號"
+                    class="w-6 h-6 rounded-full bg-muji-sage text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
+                    {{ mIdx + 1 }}
+                  </span>
                   <input
                     v-model="member.name"
                     type="text"
