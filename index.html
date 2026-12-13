@@ -203,20 +203,37 @@
     .daily-report-banded tbody tr:hover {
       background-color: #E7EFEA;
     }
-    /* 列印報表專用樣式：確保在 iframe / 各種瀏覽器列印模式下乾淨呈現報表 */
+    /* 列印報表專用樣式：確保在 iframe / 各種瀏覽器列印模式下乾淨呈現報表，並隱藏瀏覽器預設頁首日期時間與 about:blank */
     @media print {
       @page {
         size: A4 landscape;
-        margin: 10mm;
+        margin: 0;
       }
       body {
         background-color: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 12mm 10mm 10mm 10mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       body.is-printing-daily-report #app {
         display: none !important;
       }
       body.is-printing-daily-report #daily-report-print-sheet {
         display: block !important;
+        width: 100% !important;
+      }
+      body.is-printing-daily-report #daily-report-print-sheet .print-report-page {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        box-sizing: border-box !important;
+      }
+      body.is-printing-daily-report #daily-report-print-sheet table,
+      body.is-printing-daily-report #daily-report-print-sheet th,
+      body.is-printing-daily-report #daily-report-print-sheet td {
+        border: 1px solid #B8B2A6 !important;
+        border-collapse: collapse !important;
+        padding: 5px 6px !important;
       }
     }
   </style>
@@ -258,7 +275,65 @@
             <lucide-icon name="clipboard-check" class="w-5 h-5"></lucide-icon>
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-black tracking-tight text-muji-text">國立秀水高工－校園環境評分系統</h1>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-black tracking-tight text-muji-text shrink-0">國立秀水高工－校園環境評分系統</h1>
+              <!-- 校園環境清新花草藤蔓蔓延圖騰（向右側自然延伸） -->
+              <span class="hidden sm:inline-flex items-center pl-1 pr-2 py-0.5 shrink-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                <svg class="w-40 md:w-56 h-8" viewBox="0 0 240 34" fill="none">
+                  <!-- 主藤蔓枝條向右蜿蜒蔓延 -->
+                  <path d="M2 23C24 23 36 11 60 13C84 15 98 26 124 22C150 18 166 9 192 14C210 17 224 23 238 19" stroke="#5B7A67" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- 副細藤蔓分支 -->
+                  <path d="M52 14C66 8 78 6 92 9" stroke="#7FA38B" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M132 21C146 27 162 28 178 23" stroke="#7FA38B" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M196 15C208 10 220 9 231 12" stroke="#8EB39A" stroke-width="1.2" stroke-linecap="round"/>
+
+                  <!-- 沿途交錯的嫩葉 -->
+                  <path d="M16 21C12 16 14 11 20 12C22 16 20 20 16 21Z" fill="#5B7A67"/>
+                  <path d="M34 16C36 22 42 24 45 20C43 16 38 15 34 16Z" fill="#7FA38B"/>
+                  <path d="M74 14C71 8 75 4 81 6C81 11 78 14 74 14Z" fill="#6D917A"/>
+                  <path d="M96 20C93 26 98 30 104 27C103 22 100 20 96 20Z" fill="#5B7A67"/>
+                  <path d="M118 22C115 16 119 11 125 13C125 18 122 21 118 22Z" fill="#7FA38B"/>
+                  <path d="M154 16C157 22 163 23 166 19C163 15 158 14 154 16Z" fill="#5B7A67"/>
+                  <path d="M176 12C174 6 179 3 184 6C183 10 180 12 176 12Z" fill="#7FA38B"/>
+                  <path d="M210 17C208 23 213 26 218 23C217 19 214 17 210 17Z" fill="#6D917A"/>
+                  <path d="M227 19C230 14 235 13 238 16C236 20 231 20 227 19Z" fill="#8EB39A"/>
+
+                  <!-- 小花朵 1（暖黃花瓣 + 陶紅花蕊） -->
+                  <g transform="translate(52, 13)">
+                    <circle cx="0" cy="-3.2" r="2" fill="#F3D078"/>
+                    <circle cx="3" cy="-1" r="2" fill="#F3D078"/>
+                    <circle cx="1.9" cy="2.6" r="2" fill="#F3D078"/>
+                    <circle cx="-1.9" cy="2.6" r="2" fill="#F3D078"/>
+                    <circle cx="-3" cy="-1" r="2" fill="#F3D078"/>
+                    <circle cx="0" cy="0" r="2" fill="#B85D43"/>
+                  </g>
+
+                  <!-- 小花朵 2（粉橘小白花） -->
+                  <g transform="translate(132, 20)">
+                    <circle cx="0" cy="-2.8" r="1.8" fill="#F6DFC0"/>
+                    <circle cx="2.7" cy="-0.8" r="1.8" fill="#F6DFC0"/>
+                    <circle cx="1.7" cy="2.3" r="1.8" fill="#F6DFC0"/>
+                    <circle cx="-1.7" cy="2.3" r="1.8" fill="#F6DFC0"/>
+                    <circle cx="-2.7" cy="-0.8" r="1.8" fill="#F6DFC0"/>
+                    <circle cx="0" cy="0" r="1.8" fill="#C88A36"/>
+                  </g>
+
+                  <!-- 小花朵 3（尾端盛開小花） -->
+                  <g transform="translate(195, 13)">
+                    <circle cx="0" cy="-3" r="1.9" fill="#F3D078"/>
+                    <circle cx="2.9" cy="-0.9" r="1.9" fill="#F3D078"/>
+                    <circle cx="1.8" cy="2.5" r="1.9" fill="#F3D078"/>
+                    <circle cx="-1.8" cy="2.5" r="1.9" fill="#F3D078"/>
+                    <circle cx="-2.9" cy="-0.9" r="1.9" fill="#F3D078"/>
+                    <circle cx="0" cy="0" r="1.9" fill="#B85D43"/>
+                  </g>
+
+                  <!-- 尾端小花苞點綴 -->
+                  <circle cx="229" cy="11.5" r="2" fill="#E8A568"/>
+                  <circle cx="238" cy="19" r="1.6" fill="#5B7A67"/>
+                </svg>
+              </span>
+            </div>
             <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] font-bold text-muji-muted">
               <span>今日日期：{{ todayDisplayDate }}</span>
               <span>·</span>
@@ -361,7 +436,7 @@
           <button
             type="button"
             @click="requestEnterInspectorTab()"
-            class="group text-left p-6 rounded-3xl bg-muji-bg/60 hover:bg-emerald-50/60 border-2 border-muji-border hover:border-muji-sage transition shadow-2xs flex flex-col justify-between gap-5">
+            class="group text-left p-6 rounded-3xl bg-muji-bg/60 hover:bg-emerald-50/70 border-2 border-muji-border hover:border-muji-sage transition shadow-2xs flex flex-col justify-between gap-5">
             <div class="space-y-3">
               <div class="w-12 h-12 rounded-2xl bg-muji-sage text-white flex items-center justify-center shadow-2xs group-hover:scale-105 transition">
                 <lucide-icon name="edit-3" class="w-6 h-6"></lucide-icon>
@@ -369,12 +444,12 @@
               <div class="space-y-1">
                 <div class="text-lg font-black text-muji-text group-hover:text-muji-sageDark transition">衛糾評分滴家</div>
                 <p class="text-xs text-muji-muted leading-relaxed">
-                  衛糾 PIN 碼驗證登入、全校 97 區校園平面圖點選、內外掃加減分評分與現場照片佐證歸檔。
+                  衛糾隊員驗證登入後，點選全校 97 區互動平面圖進行內掃、外掃責任區評分與現場照片佐證。
                 </p>
               </div>
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-muji-border/70 text-xs font-black text-muji-sageDark">
-              <span>前往衛糾評分滴家</span>
+              <span>前往衛糾評分</span>
               <lucide-icon name="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></lucide-icon>
             </div>
           </button>
@@ -429,7 +504,44 @@
     <!-- =====================================================================
          前台：衛糾評分系統
     ====================================================================== -->
-    <main v-if="activeMainTab === 'inspector'" class="flex-1 max-w-[1360px] w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <main v-if="activeMainTab === 'inspector'" class="flex-1 max-w-[1360px] w-full mx-auto px-3 sm:px-6 py-5">
+      <!-- 衛糾評分滴家進入密碼驗證閘門（與衛生組ㄉ窩相同的登入密碼視窗模式） -->
+      <div v-if="!inspectorPortalAuthenticated" class="max-w-md mx-auto bg-white rounded-3xl border border-muji-border p-6 sm:p-8 shadow-xs text-center space-y-5 my-8">
+        <div class="w-14 h-14 rounded-2xl bg-muji-text text-white flex items-center justify-center mx-auto">
+          <lucide-icon name="lock" class="w-7 h-7"></lucide-icon>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-lg font-black text-muji-text">衛糾評分滴家 · 評分專區</h2>
+          <p class="text-xs text-muji-muted">請輸入衛糾評分專區進入密碼以存取全校校園環境平面圖、內外掃評分與現場照片佐證功能。</p>
+        </div>
+        <div class="space-y-3">
+          <div class="relative">
+            <input
+              v-model="inspectorPortalPasswordInput"
+              :type="showInspectorPortalPassword ? 'text' : 'password'"
+              placeholder="請輸入衛糾評分專區進入密碼"
+              @keyup.enter="submitInspectorPortalPassword"
+              class="w-full px-4 py-3 pr-12 rounded-2xl bg-muji-bg border border-muji-border text-sm font-bold text-center text-muji-text focus:outline-none focus:border-muji-text" />
+            <button
+              type="button"
+              @click="showInspectorPortalPassword = !showInspectorPortalPassword"
+              :aria-label="showInspectorPortalPassword ? '隱藏密碼' : '顯示密碼'"
+              :title="showInspectorPortalPassword ? '隱藏密碼' : '顯示密碼'"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-xl text-muji-muted hover:text-muji-text hover:bg-muji-subtle transition">
+              <lucide-icon :name="showInspectorPortalPassword ? 'eye-off' : 'eye'" class="w-4 h-4"></lucide-icon>
+            </button>
+          </div>
+          <button
+            type="button"
+            @click="submitInspectorPortalPassword"
+            class="w-full py-3 rounded-2xl bg-muji-text hover:bg-black text-white text-sm font-black transition">
+            驗證進入評分系統
+          </button>
+        </div>
+      </div>
+
+      <!-- 已驗證進入衛糾評分滴家 -->
+      <div v-else class="space-y-5">
       <!-- 區塊 1：衛糾人員身份與 PIN 碼驗證 -->
       <section class="bg-white rounded-3xl border border-muji-border p-4 sm:p-6 shadow-2xs space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -629,7 +741,7 @@
           v-if="isClassNameEditMode"
           class="px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-muji-amber/40 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="font-bold text-amber-950">
-            <strong>班級／處室文字編輯模式已開啟：</strong>可直接點擊「至美樓」、「至善樓」、「力行樓」班級、力行樓各處室／各組、廁所掃區或處室按鈕輸入框修改名稱，按 <kbd class="px-1.5 py-0.5 rounded bg-white border border-amber-300 text-[10px]">Enter</kbd> 或點擊外部失焦即即時儲存並同步評分目標。
+            <strong>班級／處室文字編輯模式已開啟：</strong>可直接點擊「綜合職能學習區」、「至美樓」、「至善樓」、「力行樓」班級、力行樓各處室／各組、廁所掃區或處室按鈕輸入框修改名稱，按 <kbd class="px-1.5 py-0.5 rounded bg-white border border-amber-300 text-[10px]">Enter</kbd> 或點擊外部失焦即即時儲存並同步評分目標。
           </div>
           <button
             type="button"
@@ -701,38 +813,46 @@
                     <span v-else>{{ getTargetById('out-left-bball')?.shortLabel }}</span>
                     <span v-if="!isClassNameEditMode && shouldShowMapScoreStatus('out-left-bball', form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
                   </div>
-                  <span class="text-[11px] font-black text-[#4A3512]">排球場</span>
                 </div>
 
-                <!-- 總務處儲物場 -->
-                <div class="bg-white border border-[#D8D3C8] rounded-xl py-2 px-1.5 flex flex-col items-center justify-center text-center">
-                  <span class="text-[10.5px] font-black text-muji-text leading-tight">總務處<br/>儲物場</span>
-                </div>
-
-                <!-- 綜合職能學習區（5 班內掃：上排 3 班、下排 2 班） -->
+                <!-- 綜合職能學習區（6 班內掃：上排 3 班、下排 3 班，支援直接輸入文字編輯） -->
                 <div class="bg-[#FDF9F0] border border-[#D8C6A5] rounded-xl p-1.5 flex flex-col gap-1.5">
                   <div class="text-center text-[10px] font-black text-[#6B532C]">綜合職能學習區</div>
                   <div class="grid grid-cols-3 gap-1">
-                    <button
-                      v-for="spId in ['in-sp-1a', 'in-sp-2a', 'in-sp-2b']"
+                    <div
+                      v-for="spId in ['in-sp-1a', 'in-sp-2a', 'in-sp-3a']"
                       :key="spId"
-                      type="button"
-                      @click="selectTargetFromMap(spId)"
+                      @click="!isClassNameEditMode && selectTargetFromMap(spId)"
                       :class="getMapButtonClass(spId, 'py-1.5 px-0.5 text-[10px]')">
-                      <span v-html="formatTwoLineClass(getTargetById(spId)?.shortLabel)"></span>
-                      <span v-if="shouldShowMapScoreStatus(spId, form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
-                    </button>
+                      <input
+                        v-if="isClassNameEditMode"
+                        type="text"
+                        :value="getTargetById(spId)?.shortLabel || ''"
+                        @click.stop
+                        @keydown.enter.prevent="commitInlineClassEdit(spId, $event)"
+                        @blur="commitInlineClassEdit(spId, $event)"
+                        class="class-inline-input" />
+                      <span v-else v-html="formatTwoLineClass(getTargetById(spId)?.shortLabel)"></span>
+                      <span v-if="!isClassNameEditMode && shouldShowMapScoreStatus(spId, form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
+                    </div>
                   </div>
-                  <div class="flex items-center justify-center gap-1.5 px-2">
-                    <button
-                      v-for="spId in ['in-sp-3a', 'in-sp-3b']"
+                  <div class="grid grid-cols-3 gap-1">
+                    <div
+                      v-for="spId in ['in-sp-1b', 'in-sp-2b', 'in-sp-3b']"
                       :key="spId"
-                      type="button"
-                      @click="selectTargetFromMap(spId)"
-                      :class="getMapButtonClass(spId, 'flex-1 py-1.5 px-1 text-[10px]')">
-                      <span>{{ getTargetById(spId)?.shortLabel }}</span>
-                      <span v-if="shouldShowMapScoreStatus(spId, form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
-                    </button>
+                      @click="!isClassNameEditMode && selectTargetFromMap(spId)"
+                      :class="getMapButtonClass(spId, 'py-1.5 px-0.5 text-[10px]')">
+                      <input
+                        v-if="isClassNameEditMode"
+                        type="text"
+                        :value="getTargetById(spId)?.shortLabel || ''"
+                        @click.stop
+                        @keydown.enter.prevent="commitInlineClassEdit(spId, $event)"
+                        @blur="commitInlineClassEdit(spId, $event)"
+                        class="class-inline-input" />
+                      <span v-else v-html="formatTwoLineClass(getTargetById(spId)?.shortLabel)"></span>
+                      <span v-if="!isClassNameEditMode && shouldShowMapScoreStatus(spId, form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
+                    </div>
                   </div>
                 </div>
 
@@ -757,7 +877,7 @@
 
                 <!-- 汽機車停車場 / 自行車、機車停車場（一機甲） -->
                 <div class="bg-[#CDE0C9] border border-[#A8C4A3] rounded-xl p-2 flex-1 flex flex-col items-center justify-between gap-2 min-h-[165px]">
-                  <div class="flex items-start justify-center gap-2 pt-2">
+                  <div class="flex items-start justify-center gap-2 pt-8">
                     <span class="text-[10.5px] font-black text-[#2F4F2B] vertical-rl tracking-wider">汽機車停車場</span>
                     <span class="text-[10.5px] font-black text-[#2F4F2B] vertical-rl tracking-wider">自行車、機車停車場</span>
                   </div>
@@ -803,7 +923,7 @@
                 <div class="flex items-stretch gap-2.5">
                   <div class="flex-1 bg-[#E7C29E] border border-[#C69C72] rounded-2xl p-2 relative">
                     <div class="grid grid-cols-10 items-center gap-1 min-h-[54px]">
-                      <div class="col-span-3 flex items-center justify-start pl-1">
+                      <div class="col-span-3 flex items-center justify-end pr-2">
                         <div
                           @click="!isClassNameEditMode && selectTargetFromMap('out-top-track-left')"
                           :class="getMapButtonClass('out-top-track-left', 'px-3.5 py-2 text-xs')">
@@ -825,13 +945,20 @@
                       </div>
 
                       <div class="col-span-3 flex items-center justify-start">
-                        <button
-                          type="button"
-                          @click="selectTargetFromMap('out-top-track-right')"
+                        <div
+                          @click="!isClassNameEditMode && selectTargetFromMap('out-top-track-right')"
                           :class="getMapButtonClass('out-top-track-right', 'px-3.5 py-2 text-xs')">
-                          <span>{{ getTargetById('out-top-track-right')?.shortLabel }}</span>
-                          <span v-if="shouldShowMapScoreStatus('out-top-track-right', form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
-                        </button>
+                          <input
+                            v-if="isClassNameEditMode"
+                            type="text"
+                            :value="getTargetById('out-top-track-right')?.shortLabel || ''"
+                            @click.stop
+                            @keydown.enter.prevent="commitInlineClassEdit('out-top-track-right', $event)"
+                            @blur="commitInlineClassEdit('out-top-track-right', $event)"
+                            class="class-inline-input" />
+                          <span v-else>{{ getTargetById('out-top-track-right')?.shortLabel }}</span>
+                          <span v-if="!isClassNameEditMode && shouldShowMapScoreStatus('out-top-track-right', form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
+                        </div>
                       </div>
                     </div>
 
@@ -1231,13 +1358,20 @@
                     </div>
 
                     <div class="w-[32px] shrink-0 flex items-center justify-center">
-                      <button
-                        type="button"
-                        @click="selectTargetFromMap('out-core-east-strip')"
+                      <div
+                        @click="!isClassNameEditMode && selectTargetFromMap('out-core-east-strip')"
                         :class="getMapButtonClass('out-core-east-strip', 'w-full py-3 px-0.5 text-[10.5px]')">
-                        <span class="vertical-rl">{{ getTargetById('out-core-east-strip')?.shortLabel }}</span>
-                        <span v-if="shouldShowMapScoreStatus('out-core-east-strip', form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
-                      </button>
+                        <input
+                          v-if="isClassNameEditMode"
+                          type="text"
+                          :value="getTargetById('out-core-east-strip')?.shortLabel || ''"
+                          @click.stop
+                          @keydown.enter.prevent="commitInlineClassEdit('out-core-east-strip', $event)"
+                          @blur="commitInlineClassEdit('out-core-east-strip', $event)"
+                          class="class-inline-input" />
+                        <span v-else class="vertical-rl">{{ getTargetById('out-core-east-strip')?.shortLabel }}</span>
+                        <span v-if="!isClassNameEditMode && shouldShowMapScoreStatus('out-core-east-strip', form.date)" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-2xs">✓</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1736,12 +1870,9 @@
 
               <div v-if="rulePhotos[rule.id]" class="flex items-center gap-2 min-w-0">
                 <img :src="rulePhotos[rule.id].dataUrl" alt="單項佐證" class="w-9 h-9 rounded-lg object-cover border border-muji-border shrink-0" />
-                <button
-                  type="button"
-                  @click="uploadSingleRulePhoto(rule.id)"
-                  class="px-2 py-1 rounded-lg bg-emerald-50 text-muji-sageDark font-extrabold border border-muji-sage/30 shrink-0">
-                  {{ rulePhotos[rule.id].uploaded ? '已歸檔 ✓' : '立即同步' }}
-                </button>
+                <span class="px-2 py-1 rounded-lg bg-amber-50 text-amber-900 font-extrabold border border-muji-amber/30 shrink-0">
+                  待送出同步
+                </span>
                 <button
                   type="button"
                   @click="removeRulePhoto(rule.id)"
@@ -1758,7 +1889,7 @@
         <div :class="['grid grid-cols-1 md:grid-cols-2 gap-4 pt-2', (!verifiedInspector || !isWithinScoringTimeWindow) ? 'opacity-60 pointer-events-none select-none' : '']">
           <div class="p-4 rounded-2xl bg-muji-bg/60 border border-muji-border space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-black text-muji-text">整區現場照片佐證（自動歸檔至 {{ currentCloudFolderDisplay }}）</span>
+              <span class="text-xs font-black text-muji-text">整區現場照片佐證（送出評分時自動歸檔至 {{ currentCloudFolderDisplay }}）</span>
               <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-muji-subtle text-muji-text border border-muji-border text-xs font-extrabold cursor-pointer transition">
                 <lucide-icon name="image-plus" class="w-3.5 h-3.5 text-muji-sage"></lucide-icon>
                 <span>新增現場照片</span>
@@ -1779,12 +1910,7 @@
                 class="relative w-24 rounded-xl overflow-hidden border border-muji-border bg-white">
                 <img :src="gp.dataUrl" alt="現場佐證" class="w-full h-16 object-cover" />
                 <div class="p-1 flex items-center justify-between text-[10px]">
-                  <button
-                    type="button"
-                    @click="uploadGeneralPhoto(gp)"
-                    class="font-black text-muji-sage">
-                    {{ gp.uploaded ? '已同步' : '同步' }}
-                  </button>
+                  <span class="font-extrabold text-amber-900">待送出</span>
                   <button
                     type="button"
                     @click="generalPhotos.splice(idx, 1)"
@@ -1848,6 +1974,7 @@
           </div>
         </div>
       </section>
+      </div>
     </main>
 
     <!-- =====================================================================
@@ -3850,42 +3977,7 @@
     <!-- =====================================================================
          互動彈出視窗（Modals）
     ====================================================================== -->
-    <!-- 1. 進入「衛糾評分滴家」密碼驗證 Modal -->
-    <div v-if="inspectorPortalPasswordModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-2xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-3xl border border-muji-border max-w-sm w-full p-6 shadow-xl space-y-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-2xl bg-muji-sage text-white flex items-center justify-center">
-            <lucide-icon name="lock" class="w-4 h-4"></lucide-icon>
-          </div>
-          <div>
-            <h3 class="text-base font-black text-muji-text">進入「衛糾評分滴家」驗證</h3>
-            <p class="text-[11px] text-muji-muted">請輸入衛糾評分專區進入密碼</p>
-          </div>
-        </div>
-        <input
-          v-model="inspectorPortalPasswordInput"
-          type="password"
-          placeholder="請輸入進入密碼"
-          @keyup.enter="submitInspectorPortalPassword"
-          class="w-full px-4 py-2.5 rounded-2xl bg-muji-bg border border-muji-border text-sm font-black text-center text-muji-text focus:outline-none focus:border-muji-sage" />
-        <div class="flex items-center justify-end gap-2">
-          <button
-            type="button"
-            @click="cancelInspectorPortalPasswordModal"
-            class="px-4 py-2 rounded-xl bg-muji-bg hover:bg-muji-subtle text-muji-muted text-xs font-extrabold border border-muji-border">
-            取消
-          </button>
-          <button
-            type="button"
-            @click="submitInspectorPortalPassword"
-            class="px-4 py-2 rounded-xl bg-muji-sage hover:bg-muji-sageDark text-white text-xs font-black">
-            驗證進入
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. 「編輯班級名稱」密碼驗證 Modal -->
+    <!-- 1. 「編輯班級名稱」密碼驗證 Modal -->
     <div v-if="classEditPasswordModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-2xs flex items-center justify-center p-4">
       <div class="bg-white rounded-3xl border border-muji-border max-w-sm w-full p-6 shadow-xl space-y-4">
         <div class="flex items-center gap-2.5">
@@ -4096,15 +4188,8 @@
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              @click="executePrintFromPreviewModal"
-              class="px-4 py-2 rounded-xl bg-muji-sage hover:bg-muji-sageDark text-white text-xs font-black shadow-2xs transition inline-flex items-center gap-1.5">
-              <lucide-icon name="printer" class="w-3.5 h-3.5"></lucide-icon>
-              <span>立即列印（A4 橫式）</span>
-            </button>
-            <button
-              type="button"
               @click="openStandalonePrintWindow"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-muji-subtle text-muji-text border border-muji-border text-xs font-extrabold transition inline-flex items-center gap-1.5">
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-muji-subtle text-muji-text border border-muji-border text-xs font-extrabold transition inline-flex items-center gap-1.5 cursor-pointer">
               <lucide-icon name="external-link" class="w-3.5 h-3.5 text-muji-sage"></lucide-icon>
               <span>開新視窗列印</span>
             </button>
@@ -4126,12 +4211,11 @@
               <div>
                 <div class="text-lg font-black tracking-wide">國立秀水高工－校園環境評分當日合併報表（{{ grp.grade }}）</div>
                 <div class="text-xs text-stone-600 mt-1">
-                  巡檢日期：<strong>{{ printReportPreviewModal.targetDate }}</strong> ｜ 週次：<strong>{{ printReportPreviewModal.weekLabel }}</strong> ｜ 組別：<strong>{{ grp.grade }}</strong>（共 {{ (grp.rows || []).length }} 班 · 第 {{ gIdx + 1 }}/{{ (printReportPreviewModal.groups || []).length }} 表）
+                  巡檢日期：<strong>{{ printReportPreviewModal.targetDate }}</strong> ｜ 週次：<strong>{{ printReportPreviewModal.weekLabel }}</strong> ｜ 組別：<strong>{{ grp.grade }}</strong>
                 </div>
               </div>
               <div class="text-[11px] text-stone-600 text-right leading-relaxed">
-                <div>基準分數：<strong>{{ safeBaseScore }} 分</strong></div>
-                <div>列印時間：{{ printReportPreviewModal.printedAt }}</div>
+                <div>頁次：第 {{ gIdx + 1 }} 頁 / 共 {{ (printReportPreviewModal.groups || []).length }} 頁</div>
               </div>
             </div>
 
@@ -4205,13 +4289,6 @@
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              @click="executePrintWeeklyFromPreviewModal"
-              class="px-4 py-2 rounded-xl bg-muji-sage hover:bg-muji-sageDark text-white text-xs font-black shadow-2xs transition inline-flex items-center gap-1.5">
-              <lucide-icon name="printer" class="w-3.5 h-3.5"></lucide-icon>
-              <span>立即列印（A4 紙張）</span>
-            </button>
-            <button
-              type="button"
               @click="openStandaloneWeeklyPrintWindow"
               class="px-3.5 py-2 rounded-xl bg-white hover:bg-muji-subtle text-muji-text border border-muji-border text-xs font-extrabold transition inline-flex items-center gap-1.5">
               <lucide-icon name="external-link" class="w-3.5 h-3.5 text-muji-sage"></lucide-icon>
@@ -4236,12 +4313,11 @@
               <div>
                 <div class="text-lg font-black tracking-wide">國立秀水高工－校園環境評分週排名報表（{{ grp.grade }}）</div>
                 <div class="text-xs text-stone-600 mt-1">
-                  統計日期：<strong>{{ printWeeklyReportPreviewModal.weekLabel }}</strong> ｜ 組別：<strong>{{ grp.grade }}</strong>（共 {{ (grp.rows || []).length }} 班 · 年級週平均：<strong>{{ grp.gradeWeeklyAvg }} 分</strong> · 第 {{ gIdx + 1 }}/{{ (printWeeklyReportPreviewModal.groups || []).length }} 表）
+                  統計日期：<strong>{{ printWeeklyReportPreviewModal.weekLabel }}</strong> ｜ 組別：<strong>{{ grp.grade }}</strong>
                 </div>
               </div>
               <div class="text-[11px] text-stone-600 text-right leading-relaxed">
-                <div>基準分數：<strong>{{ safeBaseScore }} 分</strong></div>
-                <div>列印時間：{{ printWeeklyReportPreviewModal.printedAt }}</div>
+                <div>頁次：第 {{ gIdx + 1 }} 頁 / 共 {{ (printWeeklyReportPreviewModal.groups || []).length }} 頁</div>
               </div>
             </div>
 
@@ -4369,7 +4445,7 @@
 
         function inferGradeFromClassLabel(label, fallback = '一年級') {
           const str = String(label || '').trim();
-          if (str.startsWith('綜')) return '綜能科';
+          if (str.includes('綜')) return '綜能科';
           if (str.startsWith('一')) return '一年級';
           if (str.startsWith('二')) return '二年級';
           if (str.startsWith('三')) return '三年級';
@@ -4395,8 +4471,7 @@
           'in-zs-1f-1', 'in-zs-2f-1', 'in-zs-3f-1',
           'in-zs-1f-2', 'in-zs-2f-2', 'in-zs-3f-2',
           'in-zs-1f-3', 'in-zs-2f-3', 'in-zs-3f-3',
-          'in-zs-1f-4', 'in-zs-2f-4', 'in-zs-3f-4',
-          'in-zs-1f-5', 'in-zs-2f-5', 'in-zs-3f-5'
+          'in-zs-1f-4', 'in-zs-2f-4', 'in-zs-3f-4'
         ];
 
         const lixingRow1Ids = [
@@ -4415,122 +4490,128 @@
         ];
 
         const DEFAULT_TARGETS_SEED = [
-          // 綜合職能學習區（5 班內掃）
-          { id: 'in-sp-1a', shortLabel: '綜一甲', classLabel: '綜一甲', name: '綜一甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-2a', shortLabel: '綜二甲', classLabel: '綜二甲', name: '綜二甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-2b', shortLabel: '綜二乙', classLabel: '綜二乙', name: '綜二乙 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-3a', shortLabel: '綜三甲', classLabel: '綜三甲', name: '綜三甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-3b', shortLabel: '綜三乙', classLabel: '綜三乙', name: '綜三乙 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+          // 綜合職能學習區（6 班內掃，依照片：上排 一綜甲、二綜甲、三綜甲；下排 空、二綜乙、三綜乙）
+          { id: 'in-sp-1a', shortLabel: '一綜甲', classLabel: '一綜甲', name: '一綜甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-2a', shortLabel: '二綜甲', classLabel: '二綜甲', name: '二綜甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-3a', shortLabel: '三綜甲', classLabel: '三綜甲', name: '三綜甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-1b', shortLabel: '空', classLabel: '空', name: '空（綜合職能區）', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-2b', shortLabel: '二綜乙', classLabel: '二綜乙', name: '二綜乙 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-3b', shortLabel: '三綜乙', classLabel: '三綜乙', name: '三綜乙 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+
+          // 綜合職能學習區（6 班外掃責任區選項）
+          { id: 'out-sp-1a', shortLabel: '一綜甲', classLabel: '一綜甲', name: '綜合職能學習區外掃（一綜甲）', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-2a', shortLabel: '二綜甲', classLabel: '二綜甲', name: '綜合職能學習區外掃（二綜甲）', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-3a', shortLabel: '三綜甲', classLabel: '三綜甲', name: '綜合職能學習區外掃（三綜甲）', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-1b', shortLabel: '空', classLabel: '空', name: '綜合職能學習區外掃（空）', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-2b', shortLabel: '二綜乙', classLabel: '二綜乙', name: '綜合職能學習區外掃（二綜乙）', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-3b', shortLabel: '三綜乙', classLabel: '三綜乙', name: '綜合職能學習區外掃（三綜乙）', category: '外掃', grade: '綜能科' },
 
           // 至美樓 12 班內掃
-          { id: 'in-zm-3f-1', shortLabel: '三室甲', classLabel: '三室甲', name: '三室甲 教室（至美樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zm-2f-1', shortLabel: '二室甲', classLabel: '二室甲', name: '二室甲 教室（至美樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zm-1f-1', shortLabel: '一室甲', classLabel: '一室甲', name: '一室甲 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-3f-2', shortLabel: '三室乙', classLabel: '三室乙', name: '三室乙 教室（至美樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zm-2f-2', shortLabel: '二室乙', classLabel: '二室乙', name: '二室乙 教室（至美樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zm-1f-2', shortLabel: '一室乙', classLabel: '一室乙', name: '一室乙 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-3f-3', shortLabel: '三圖甲', classLabel: '三圖甲', name: '三圖甲 教室（至美樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zm-2f-3', shortLabel: '二圖甲', classLabel: '二圖甲', name: '二圖甲 教室（至美樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zm-1f-3', shortLabel: '一圖甲', classLabel: '一圖甲', name: '一圖甲 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-3f-4', shortLabel: '三圖乙', classLabel: '三圖乙', name: '三圖乙 教室（至美樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zm-2f-4', shortLabel: '二圖乙', classLabel: '二圖乙', name: '二圖乙 教室（至美樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zm-1f-4', shortLabel: '一圖乙', classLabel: '一圖乙', name: '一圖乙 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-1', shortLabel: '一室設', classLabel: '一室設', name: '一室設 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-1', shortLabel: '一機加', classLabel: '一機加', name: '一機加 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-1', shortLabel: '一機丙', classLabel: '一機丙', name: '一機丙 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-2', shortLabel: '一建築', classLabel: '一建築', name: '一建築 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-2', shortLabel: '一機乙', classLabel: '一機乙', name: '一機乙 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-2', shortLabel: '一模丙', classLabel: '一模丙', name: '一模丙 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-3', shortLabel: '一電乙', classLabel: '一電乙', name: '一電乙 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-3', shortLabel: '一機甲', classLabel: '一機甲', name: '一機甲 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-3', shortLabel: '一電修', classLabel: '一電修', name: '一電修 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-4', shortLabel: '一電甲', classLabel: '一電甲', name: '一電甲 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-4', shortLabel: '一製圖', classLabel: '一製圖', name: '一製圖 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-4', shortLabel: '一營造', classLabel: '一營造', name: '一營造 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
 
-          // 至善樓 15 班內掃
-          { id: 'in-zs-1f-1', shortLabel: '一建甲', classLabel: '一建甲', name: '一建甲 教室（至善樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zs-2f-1', shortLabel: '二建甲', classLabel: '二建甲', name: '二建甲 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-1', shortLabel: '三建甲', classLabel: '三建甲', name: '三建甲 教室（至善樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zs-1f-2', shortLabel: '一建乙', classLabel: '一建乙', name: '一建乙 教室（至善樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zs-2f-2', shortLabel: '二建乙', classLabel: '二建乙', name: '二建乙 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-2', shortLabel: '三建乙', classLabel: '三建乙', name: '三建乙 教室（至善樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zs-1f-3', shortLabel: '一模甲', classLabel: '一模甲', name: '一模甲 教室（至善樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zs-2f-3', shortLabel: '二模甲', classLabel: '二模甲', name: '二模甲 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-3', shortLabel: '三模甲', classLabel: '三模甲', name: '三模甲 教室（至善樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zs-1f-4', shortLabel: '一模乙', classLabel: '一模乙', name: '一模乙 教室（至善樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zs-2f-4', shortLabel: '二模乙', classLabel: '二模乙', name: '二模乙 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-4', shortLabel: '三模乙', classLabel: '三模乙', name: '三模乙 教室（至善樓 3F）', category: '內掃', grade: '三年級' },
-          { id: 'in-zs-1f-5', shortLabel: '一模丙', classLabel: '一模丙', name: '一模丙 教室（至善樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zs-2f-5', shortLabel: '二模丙', classLabel: '二模丙', name: '二模丙 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-5', shortLabel: '三模丙', classLabel: '三模丙', name: '三模丙 教室（至善樓 3F）', category: '內掃', grade: '三年級' },
+          // 至善樓 12 班內掃
+          { id: 'in-zs-1f-1', shortLabel: '二機丙', classLabel: '二機丙', name: '二機丙 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-1', shortLabel: '二機加', classLabel: '二機加', name: '二機加 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-1', shortLabel: '二室設', classLabel: '二室設', name: '二室設 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-1f-2', shortLabel: '二模丙', classLabel: '二模丙', name: '二模丙 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-2', shortLabel: '二機乙', classLabel: '二機乙', name: '二機乙 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-2', shortLabel: '二建築', classLabel: '二建築', name: '二建築 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-1f-3', shortLabel: '二電修', classLabel: '二電修', name: '二電修 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-3', shortLabel: '二機甲', classLabel: '二機甲', name: '二機甲 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-3', shortLabel: '二電乙', classLabel: '二電乙', name: '二電乙 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-1f-4', shortLabel: '二製圖', classLabel: '二製圖', name: '二製圖 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-4', shortLabel: '二營造', classLabel: '二營造', name: '二營造 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-4', shortLabel: '二電甲', classLabel: '二電甲', name: '二電甲 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
 
           // 力行樓 12 班內掃
-          { id: 'in-lx-1', shortLabel: '一機甲', classLabel: '一機甲', name: '一機甲 教室（力行樓）', category: '內掃', grade: '一年級' },
-          { id: 'in-lx-2', shortLabel: '一機乙', classLabel: '一機乙', name: '一機乙 教室（力行樓）', category: '內掃', grade: '一年級' },
-          { id: 'in-lx-3', shortLabel: '一機丙', classLabel: '一機丙', name: '一機丙 教室（力行樓）', category: '內掃', grade: '一年級' },
-          { id: 'in-lx-4', shortLabel: '一電甲', classLabel: '一電甲', name: '一電甲 教室（力行樓）', category: '內掃', grade: '一年級' },
-          { id: 'in-lx-5', shortLabel: '一電乙', classLabel: '一電乙', name: '一電乙 教室（力行樓）', category: '內掃', grade: '一年級' },
-          { id: 'in-lx-6', shortLabel: '二機甲', classLabel: '二機甲', name: '二機甲 教室（力行樓）', category: '內掃', grade: '二年級' },
-          { id: 'in-lx-7', shortLabel: '二機乙', classLabel: '二機乙', name: '二機乙 教室（力行樓）', category: '內掃', grade: '二年級' },
-          { id: 'in-lx-8', shortLabel: '二機丙', classLabel: '二機丙', name: '二機丙 教室（力行樓）', category: '內掃', grade: '二年級' },
-          { id: 'in-lx-9', shortLabel: '二電甲', classLabel: '二電甲', name: '二電甲 教室（力行樓）', category: '內掃', grade: '二年級' },
-          { id: 'in-lx-10', shortLabel: '二電乙', classLabel: '二電乙', name: '二電乙 教室（力行樓）', category: '內掃', grade: '二年級' },
-          { id: 'in-lx-11', shortLabel: '三機甲', classLabel: '三機甲', name: '三機甲 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-12', shortLabel: '三機乙', classLabel: '三機乙', name: '三機乙 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-1', shortLabel: '三室設', classLabel: '三室設', name: '三室設 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-2', shortLabel: '三建築', classLabel: '三建築', name: '三建築 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-3', shortLabel: '三營造', classLabel: '三營造', name: '三營造 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-4', shortLabel: '三機加', classLabel: '三機加', name: '三機加 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-5', shortLabel: '三電修', classLabel: '三電修', name: '三電修 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-6', shortLabel: '空', classLabel: '空', name: '空（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-7', shortLabel: '空', classLabel: '空', name: '空（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-8', shortLabel: '三機乙', classLabel: '三機乙', name: '三機乙 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-9', shortLabel: '三機甲', classLabel: '三機甲', name: '三機甲 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-10', shortLabel: '三製圖', classLabel: '三製圖', name: '三製圖 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-11', shortLabel: '三電乙', classLabel: '三電乙', name: '三電乙 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-12', shortLabel: '三電甲', classLabel: '三電甲', name: '三電甲 教室（力行樓）', category: '內掃', grade: '三年級' },
 
           // 至美樓廁所外掃 6 區
-          { id: 'out-zm-t-3f-n', shortLabel: '三室甲', classLabel: '三室甲', name: '至美樓 3F 男廁（三室甲）', category: '外掃', grade: '三年級' },
-          { id: 'out-zm-t-2f-n', shortLabel: '二室甲', classLabel: '二室甲', name: '至美樓 2F 男廁（二室甲）', category: '外掃', grade: '二年級' },
-          { id: 'out-zm-t-1f-n', shortLabel: '一室甲', classLabel: '一室甲', name: '至美樓 1F 男廁（一室甲）', category: '外掃', grade: '一年級' },
-          { id: 'out-zm-t-3f-s', shortLabel: '三室乙', classLabel: '三室乙', name: '至美樓 3F 女廁（三室乙）', category: '外掃', grade: '三年級' },
-          { id: 'out-zm-t-2f-s', shortLabel: '二室乙', classLabel: '二室乙', name: '至美樓 2F 女廁（二室乙）', category: '外掃', grade: '二年級' },
-          { id: 'out-zm-t-1f-s', shortLabel: '一室乙', classLabel: '一室乙', name: '至美樓 1F 女廁（一室乙）', category: '外掃', grade: '一年級' },
+          { id: 'out-zm-t-3f-n', shortLabel: '一室設', classLabel: '一室設', name: '至美樓 3F 男廁（一室設）', category: '外掃', grade: '一年級' },
+          { id: 'out-zm-t-2f-n', shortLabel: '一製圖', classLabel: '一製圖', name: '至美樓 2F 男廁（一製圖）', category: '外掃', grade: '一年級' },
+          { id: 'out-zm-t-1f-n', shortLabel: '一營造', classLabel: '一營造', name: '至美樓 1F 男廁（一營造）', category: '外掃', grade: '一年級' },
+          { id: 'out-zm-t-3f-s', shortLabel: '一室設', classLabel: '一室設', name: '至美樓 3F 女廁（一室設）', category: '外掃', grade: '一年級' },
+          { id: 'out-zm-t-2f-s', shortLabel: '一製圖', classLabel: '一製圖', name: '至美樓 2F 女廁（一製圖）', category: '外掃', grade: '一年級' },
+          { id: 'out-zm-t-1f-s', shortLabel: '一營造', classLabel: '一營造', name: '至美樓 1F 女廁（一營造）', category: '外掃', grade: '一年級' },
 
           // 至善樓廁所外掃 6 區
-          { id: 'out-zs-t-1f-n', shortLabel: '一建甲', classLabel: '一建甲', name: '至善樓 1F 男廁（一建甲）', category: '外掃', grade: '一年級' },
-          { id: 'out-zs-t-2f-n', shortLabel: '二建甲', classLabel: '二建甲', name: '至善樓 2F 男廁（二建甲）', category: '外掃', grade: '二年級' },
-          { id: 'out-zs-t-3f-n', shortLabel: '三建甲', classLabel: '三建甲', name: '至善樓 3F 男廁（三建甲）', category: '外掃', grade: '三年級' },
-          { id: 'out-zs-t-1f-s', shortLabel: '一建乙', classLabel: '一建乙', name: '至善樓 1F 女廁（一建乙）', category: '外掃', grade: '一年級' },
-          { id: 'out-zs-t-2f-s', shortLabel: '二建乙', classLabel: '二建乙', name: '至善樓 2F 女廁（二建乙）', category: '外掃', grade: '二年級' },
-          { id: 'out-zs-t-3f-s', shortLabel: '三建乙', classLabel: '三建乙', name: '至善樓 3F 女廁（三建乙）', category: '外掃', grade: '三年級' },
+          { id: 'out-zs-t-1f-n', shortLabel: '二營造', classLabel: '二營造', name: '至善樓 1F 男廁（二營造）', category: '外掃', grade: '二年級' },
+          { id: 'out-zs-t-2f-n', shortLabel: '二建築', classLabel: '二建築', name: '至善樓 2F 男廁（二建築）', category: '外掃', grade: '二年級' },
+          { id: 'out-zs-t-3f-n', shortLabel: '二室設', classLabel: '二室設', name: '至善樓 3F 男廁（二室設）', category: '外掃', grade: '二年級' },
+          { id: 'out-zs-t-1f-s', shortLabel: '二營造', classLabel: '二營造', name: '至善樓 1F 女廁（二營造）', category: '外掃', grade: '二年級' },
+          { id: 'out-zs-t-2f-s', shortLabel: '二建築', classLabel: '二建築', name: '至善樓 2F 女廁（二建築）', category: '外掃', grade: '二年級' },
+          { id: 'out-zs-t-3f-s', shortLabel: '二室設', classLabel: '二室設', name: '至善樓 3F 女廁（二室設）', category: '外掃', grade: '二年級' },
 
-          // 力行樓處室／專科外掃 16 區
-          { id: 'out-lx-r2-1', roomLabel: '教務處', shortLabel: '一機甲', classLabel: '一機甲', name: '教務處（一機甲）', category: '外掃', grade: '一年級' },
-          { id: 'out-lx-r2-2', roomLabel: '學務處', shortLabel: '一機乙', classLabel: '一機乙', name: '學務處（一機乙）', category: '外掃', grade: '一年級' },
-          { id: 'out-lx-r2-3', roomLabel: '總務處', shortLabel: '一機丙', classLabel: '一機丙', name: '總務處（一機丙）', category: '外掃', grade: '一年級' },
-          { id: 'out-lx-r2-4', roomLabel: '校長室', shortLabel: '一電甲', classLabel: '一電甲', name: '校長室（一電甲）', category: '外掃', grade: '一年級' },
-          { id: 'out-lx-r2-5', roomLabel: '人事室', shortLabel: '一電乙', classLabel: '一電乙', name: '人事室（一電乙）', category: '外掃', grade: '一年級' },
-          { id: 'out-lx-r2-6', roomLabel: '主計室', shortLabel: '二機甲', classLabel: '二機甲', name: '主計室（二機甲）', category: '外掃', grade: '二年級' },
-          { id: 'out-lx-r2-7', roomLabel: '教官室', shortLabel: '二機乙', classLabel: '二機乙', name: '教官室（二機乙）', category: '外掃', grade: '二年級' },
-          { id: 'out-lx-r2-8', roomLabel: '衛生組', shortLabel: '二機丙', classLabel: '二機丙', name: '衛生組（二機丙）', category: '外掃', grade: '二年級' },
+          // 力行樓處室／專科外掃 16 區（依照片名稱更新）
+          { id: 'out-lx-r2-1', roomLabel: '進修部辦公室', shortLabel: '一製圖', classLabel: '一製圖', name: '進修部辦公室（一製圖）', category: '外掃', grade: '一年級' },
+          { id: 'out-lx-r2-2', roomLabel: '會議室', shortLabel: '三機甲', classLabel: '三機甲', name: '會議室（三機甲）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r2-3', roomLabel: '校史館', shortLabel: '三機甲', classLabel: '三機甲', name: '校史館（三機甲）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r2-4', roomLabel: '校長室', shortLabel: '三機甲', classLabel: '三機甲', name: '校長室（三機甲）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r2-5', roomLabel: '專任教室', shortLabel: '三機甲', classLabel: '三機甲', name: '專任教室（三機甲）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r2-6', roomLabel: '教務處', shortLabel: '三機甲', classLabel: '三機甲', name: '教務處（三機甲）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r2-7', roomLabel: '學習中心', shortLabel: '二建築', classLabel: '二建築', name: '學習中心（二建築）', category: '外掃', grade: '二年級' },
+          { id: 'out-lx-r2-8', roomLabel: '媒體中心', shortLabel: '空', classLabel: '空', name: '媒體中心（空）', category: '外掃', grade: '一年級' },
 
-          { id: 'out-lx-r3-1', roomLabel: '註冊組', shortLabel: '二電甲', classLabel: '二電甲', name: '註冊組（二電甲）', category: '外掃', grade: '二年級' },
-          { id: 'out-lx-r3-2', roomLabel: '教學組', shortLabel: '二電乙', classLabel: '二電乙', name: '教學組（二電乙）', category: '外掃', grade: '二年級' },
-          { id: 'out-lx-r3-3', roomLabel: '訓育組', shortLabel: '三機甲', classLabel: '三機甲', name: '訓育組（三機甲）', category: '外掃', grade: '三年級' },
-          { id: 'out-lx-r3-4', roomLabel: '生輔組', shortLabel: '三機乙', classLabel: '三機乙', name: '生輔組（三機乙）', category: '外掃', grade: '三年級' },
-          { id: 'out-lx-r3-5', roomLabel: '社團組', shortLabel: '三機丙', classLabel: '三機丙', name: '社團組（三機丙）', category: '外掃', grade: '三年級' },
-          { id: 'out-lx-r3-6', roomLabel: '庶務組', shortLabel: '三電甲', classLabel: '三電甲', name: '庶務組（三電甲）', category: '外掃', grade: '三年級' },
-          { id: 'out-lx-r3-7', roomLabel: '出納組', shortLabel: '三電乙', classLabel: '三電乙', name: '出納組（三電乙）', category: '外掃', grade: '三年級' },
-          { id: 'out-lx-r3-8', roomLabel: '文書組', shortLabel: '三圖甲', classLabel: '三圖甲', name: '文書組（三圖甲）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r3-1', roomLabel: '總務處', shortLabel: '一製圖', classLabel: '一製圖', name: '總務處（一製圖）', category: '外掃', grade: '一年級' },
+          { id: 'out-lx-r3-2', roomLabel: '主計室', shortLabel: '一製圖', classLabel: '一製圖', name: '主計室（一製圖）', category: '外掃', grade: '一年級' },
+          { id: 'out-lx-r3-3', roomLabel: '人事室', shortLabel: '一建築', classLabel: '一建築', name: '人事室（一建築）', category: '外掃', grade: '一年級' },
+          { id: 'out-lx-r3-4', roomLabel: '校安中心', shortLabel: '一建築', classLabel: '一建築', name: '校安中心（一建築）', category: '外掃', grade: '一年級' },
+          { id: 'out-lx-r3-5', roomLabel: '導師室', shortLabel: '三機乙', classLabel: '三機乙', name: '導師室（三機乙）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r3-6', roomLabel: '學務處', shortLabel: '三機乙', classLabel: '三機乙', name: '學務處（三機乙）', category: '外掃', grade: '三年級' },
+          { id: 'out-lx-r3-7', roomLabel: '儲藏室', shortLabel: '空', classLabel: '空', name: '儲藏室（空）', category: '外掃', grade: '一年級' },
+          { id: 'out-lx-r3-8', roomLabel: '健康中心', shortLabel: '二營造', classLabel: '二營造', name: '健康中心（二營造）', category: '外掃', grade: '二年級' },
 
-          // 校區外掃 25 區
+          // 校區外掃 25 區（依照片名稱更新）
           { id: 'out-left-bball', shortLabel: '一模丙', classLabel: '一模丙', name: '籃球場／排球場（一模丙）', category: '外掃', grade: '一年級' },
           { id: 'out-left-tennis', shortLabel: '一機丙', classLabel: '一機丙', name: '網球場（一機丙）', category: '外掃', grade: '一年級' },
           { id: 'out-left-parking', shortLabel: '一機甲', classLabel: '一機甲', name: '汽機車與自行車停車場（一機甲）', category: '外掃', grade: '一年級' },
           { id: 'out-left-masonry', shortLabel: '三建甲', classLabel: '三建甲', name: '泥工廠（三建甲）', category: '外掃', grade: '三年級' },
 
-          { id: 'out-top-track-left', shortLabel: '二模甲', classLabel: '二模甲', name: '外操場西側（二模甲）', category: '外掃', grade: '二年級' },
-          { id: 'out-top-track-right', shortLabel: '二模乙', classLabel: '二模乙', name: '外操場東側（二模乙）', category: '外掃', grade: '二年級' },
-          { id: 'out-top-mech-yard', shortLabel: '三機甲', classLabel: '三機甲', name: '機械科集合場（三機甲）', category: '外掃', grade: '三年級' },
-          { id: 'out-top-mech-bldg', shortLabel: '三機乙', classLabel: '三機乙', name: '機械大樓（三機乙）', category: '外掃', grade: '三年級' },
+          { id: 'out-top-track-left', shortLabel: '一機加', classLabel: '一機加', name: '外操場西側（一機加）', category: '外掃', grade: '一年級' },
+          { id: 'out-top-track-right', shortLabel: '二模丙', classLabel: '二模丙', name: '外操場東側（二模丙）', category: '外掃', grade: '二年級' },
+          { id: 'out-top-mech-yard', shortLabel: '二機乙', classLabel: '二機乙', name: '機械科集合場（二機乙）', category: '外掃', grade: '二年級' },
+          { id: 'out-top-mech-bldg', shortLabel: '二機甲', classLabel: '二機甲', name: '機械大樓（二機甲）', category: '外掃', grade: '二年級' },
 
-          { id: 'out-umid-bball1', shortLabel: '一電甲', classLabel: '一電甲', name: '一年級籃球場（一電甲）', category: '外掃', grade: '一年級' },
-          { id: 'out-umid-pe', shortLabel: '一電乙', classLabel: '一電乙', name: '體育組與桌球重訓室（一電乙）', category: '外掃', grade: '一年級' },
-          { id: 'out-umid-lib', shortLabel: '一圖甲', classLabel: '一圖甲', name: '圖書館與川堂（一圖甲）', category: '外掃', grade: '一年級' },
-          { id: 'out-umid-draft', shortLabel: '一圖乙', classLabel: '一圖乙', name: '製圖科辦公室與輔導處（一圖乙）', category: '外掃', grade: '一年級' },
-          { id: 'out-umid-bball2', shortLabel: '二模丙', classLabel: '二模丙', name: '二年級籃球場（二模丙）', category: '外掃', grade: '二年級' },
+          { id: 'out-umid-bball1', shortLabel: '一電乙', classLabel: '一電乙', name: '一年級籃球場（一電乙）', category: '外掃', grade: '一年級' },
+          { id: 'out-umid-pe', shortLabel: '一機丙', classLabel: '一機丙', name: '體育組與桌球重訓室（一機丙）', category: '外掃', grade: '一年級' },
+          { id: 'out-umid-lib', shortLabel: '一機乙', classLabel: '一機乙', name: '圖書館與川堂（一機乙）', category: '外掃', grade: '一年級' },
+          { id: 'out-umid-draft', shortLabel: '一製圖', classLabel: '一製圖', name: '製圖科辦公室與輔導處（一製圖）', category: '外掃', grade: '一年級' },
+          { id: 'out-umid-bball2', shortLabel: '二電甲', classLabel: '二電甲', name: '二年級籃球場（二電甲）', category: '外掃', grade: '二年級' },
 
-          { id: 'out-core-infield-left', shortLabel: '二圖甲', classLabel: '二圖甲', name: '內操場西側（二圖甲）', category: '外掃', grade: '二年級' },
-          { id: 'out-core-infield-right', shortLabel: '二圖乙', classLabel: '二圖乙', name: '內操場東側（二圖乙）', category: '外掃', grade: '二年級' },
-          { id: 'out-core-plaza', shortLabel: '三模甲', classLabel: '三模甲', name: '實習處廣場（三模甲）', category: '外掃', grade: '三年級' },
+          { id: 'out-core-infield-left', shortLabel: '一電修', classLabel: '一電修', name: '內操場西側（一電修）', category: '外掃', grade: '一年級' },
+          { id: 'out-core-infield-right', shortLabel: '三電修', classLabel: '三電修', name: '內操場東側（三電修）', category: '外掃', grade: '三年級' },
+          { id: 'out-core-plaza', shortLabel: '二機加', classLabel: '二機加', name: '實習處廣場（二機加）', category: '外掃', grade: '二年級' },
           { id: 'out-core-east-strip', shortLabel: '二機丙', classLabel: '二機丙', name: '實習處外側走廊（二機丙）', category: '外掃', grade: '二年級' },
 
-          { id: 'out-bot-arch', shortLabel: '三建乙', classLabel: '三建乙', name: '建築大樓與實習工場（三建乙）', category: '外掃', grade: '三年級' },
+          { id: 'out-bot-arch', shortLabel: '三營造', classLabel: '三營造', name: '建築大樓與實習工場（三營造）', category: '外掃', grade: '三年級' },
           { id: 'out-bot-activity', shortLabel: '三模乙', classLabel: '三模乙', name: '學生活動中心（三模乙）', category: '外掃', grade: '三年級' },
-          { id: 'out-bot-driveway', shortLabel: '三模丙', classLabel: '三模丙', name: '大門車道（三模丙）', category: '外掃', grade: '三年級' },
-          { id: 'out-bot-garden', shortLabel: '三圖乙', classLabel: '三圖乙', name: '花園與映月池（三圖乙）', category: '外掃', grade: '三年級' },
+          { id: 'out-bot-driveway', shortLabel: '三室設', classLabel: '三室設', name: '大門車道（三室設）', category: '外掃', grade: '三年級' },
+          { id: 'out-bot-garden', shortLabel: '三機加', classLabel: '三機加', name: '花園與映月池（三機加）', category: '外掃', grade: '三年級' },
           { id: 'out-bot-ee', shortLabel: '二電甲', classLabel: '二電甲', name: '電機大樓（二電甲）', category: '外掃', grade: '二年級' },
           { id: 'out-bot-coop', shortLabel: '三電乙', classLabel: '三電乙', name: '合作社外側（三電乙）', category: '外掃', grade: '三年級' },
-          { id: 'out-bot-comp', shortLabel: '二電乙', classLabel: '二電乙', name: '綜合大樓（二電乙）', category: '外掃', grade: '二年級' },
+          { id: 'out-bot-comp', shortLabel: '二電修', classLabel: '二電修', name: '綜合大樓（二電修）', category: '外掃', grade: '二年級' },
           { id: 'out-bot-comp-east', shortLabel: '三電甲', classLabel: '三電甲', name: '綜合大樓東側（三電甲）', category: '外掃', grade: '三年級' },
 
           { id: 'out-road-west', shortLabel: '三機丙', classLabel: '三機丙', name: '中山路西側人行道（三機丙）', category: '外掃', grade: '三年級' },
@@ -4563,9 +4644,11 @@
             const cls = String(t.classLabel || t.shortLabel || '').trim();
             if (!cls || isRemovedClassName(cls) || seen.has(cls)) return;
             seen.add(cls);
+            const isSpecialArea = String(t.id || '').startsWith('in-sp-') || cls.includes('綜');
+            const resolvedGrade = isSpecialArea ? '綜能科' : inferGradeFromClassLabel(cls, t.grade || '一年級');
             list.push({
               classLabel: cls,
-              grade: t.grade || inferGradeFromClassLabel(cls, '一年級')
+              grade: resolvedGrade
             });
           });
           const gradeOrder = { '一年級': 1, '二年級': 2, '三年級': 3, '綜能科': 4 };
@@ -4896,6 +4979,12 @@
             const categoryFolder = form.category === '內掃'
               ? (cloudConfig.indoorFolderName || '內掃檢查')
               : (cloudConfig.outdoorFolderName || '外掃檢查');
+            const targetFolderName = String(
+              photoObj.targetFolderName ||
+              currentTargetObj.value?.shortLabel ||
+              currentTargetObj.value?.classLabel ||
+              '全區檢查'
+            ).trim();
             const res = await fetch(cloudConfig.appsScriptUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -4904,6 +4993,8 @@
                 parentFolderId: cloudConfig.parentFolderId || '',
                 categoryFolder,
                 dateFolder: getCompactDateString(form.date),
+                targetFolderName,
+                ruleLabel: photoObj.ruleLabel || '',
                 fileName: photoObj.fileName || buildPhotoFileName(),
                 mimeType: 'image/jpeg',
                 base64Data: base64Part
@@ -4945,6 +5036,8 @@
         const inspectorPortalPasswordDraft = ref(DEFAULT_INSPECTOR_PORTAL_PASSWORD);
         const inspectorPortalPasswordModal = ref(false);
         const inspectorPortalPasswordInput = ref('');
+        const showInspectorPortalPassword = ref(false);
+        const inspectorPortalAuthenticated = ref(false);
 
         const leaderEditPassword = ref(DEFAULT_LEADER_EDIT_PASSWORD);
         const leaderEditPasswordDraft = ref(DEFAULT_LEADER_EDIT_PASSWORD);
@@ -4953,7 +5046,7 @@
 
         function requestEnterInspectorTab() {
           inspectorPortalPasswordInput.value = '';
-          inspectorPortalPasswordModal.value = true;
+          activeMainTab.value = 'inspector';
         }
 
         function cancelInspectorPortalPasswordModal() {
@@ -4967,6 +5060,7 @@
             showToast('進入密碼不正確，請重新輸入。', 'error');
             return;
           }
+          inspectorPortalAuthenticated.value = true;
           inspectorPortalPasswordModal.value = false;
           inspectorPortalPasswordInput.value = '';
           activeMainTab.value = 'inspector';
@@ -5010,13 +5104,25 @@
           if (!nextVal || nextVal === target.shortLabel) return;
           target.shortLabel = nextVal;
           target.classLabel = nextVal;
-          target.grade = inferGradeFromClassLabel(nextVal, target.grade);
+          target.grade = (String(target.id || '').startsWith('in-sp-') || String(target.id || '').startsWith('out-sp-'))
+            ? '綜能科'
+            : inferGradeFromClassLabel(nextVal, target.grade);
           if (target.roomLabel) {
             target.name = `${target.roomLabel}（${nextVal}）`;
           } else if (target.name.includes('（')) {
             target.name = target.name.replace(/（[^）]*）/, `（${nextVal}）`);
           } else {
             target.name = `${nextVal} ${target.category === '內掃' ? '教室' : '責任區'}`;
+          }
+          // 若為綜合職能學習區，同步更新對應的外掃選項名稱與班級標籤
+          if (String(target.id || '').startsWith('in-sp-')) {
+            const pairedOutTarget = getTargetById(target.id.replace('in-sp-', 'out-sp-'));
+            if (pairedOutTarget) {
+              pairedOutTarget.shortLabel = nextVal;
+              pairedOutTarget.classLabel = nextVal;
+              pairedOutTarget.grade = '綜能科';
+              pairedOutTarget.name = `綜合職能學習區外掃（${nextVal}）`;
+            }
           }
           ensureClassAccountsInitialized();
           settingsUpdatedAt.value = Date.now();
@@ -6178,12 +6284,13 @@
         function buildWeeklyPrintSheetHtml(payload) {
           const groups = payload?.groups || [];
           const weekLabel = payload?.weekLabel || `第 ${selectedWeekNumber.value} 週`;
-          const printedAt = payload?.printedAt || getTodayDateString();
+          const totalPages = groups.length;
 
           return groups.map((grp, gIdx) => {
             const rows = grp.rows || [];
             const dayHeaders = grp.dayHeaders || [];
-            const pageBreakStyle = gIdx < groups.length - 1 ? 'page-break-after:always;break-after:page;margin-bottom:24px;' : '';
+            const pageNumber = gIdx + 1;
+            const pageBreakStyle = gIdx < totalPages - 1 ? 'page-break-after:always;break-after:page;' : '';
             const dayHeaderHtml = dayHeaders.map(dh => `<th style="border:1px solid #B8B2A6;padding:7px 5px;width:92px;white-space:nowrap;">${escapeHtmlForPrint(dh.shortDate)}(${escapeHtmlForPrint(dh.weekdayLabel)})</th>`).join('');
             const tableRowsHtml = rows.map((r, idx) => {
               const bgStyle = idx % 2 === 1 ? 'background-color:#F6F5F0;' : 'background-color:#FFFFFF;';
@@ -6197,39 +6304,38 @@
               const avgColor = r.weeklyTotalAvg < 80 ? 'color:#B85D43;font-weight:900;' : 'color:#2C2C2A;font-weight:900;';
               const dailyCellsHtml = (r.dailyAverages || []).map(dItem => {
                 const dColor = dItem.hasRecords && dItem.averageScore < 80 ? 'color:#B85D43;font-weight:700;' : '';
-                return `<td style="text-align:center;${dColor}">${dItem.averageScore} 分</td>`;
+                return `<td style="border:1px solid #B8B2A6;text-align:center;${dColor}">${dItem.averageScore} 分</td>`;
               }).join('');
               return `
                 <tr style="${bgStyle}">
-                  <td style="text-align:center;font-weight:700;line-height:1.25;">${rankHtml}</td>
-                  <td style="text-align:center;font-weight:900;">${escapeHtmlForPrint(r.classLabel)}</td>
+                  <td style="border:1px solid #B8B2A6;text-align:center;font-weight:700;line-height:1.25;">${rankHtml}</td>
+                  <td style="border:1px solid #B8B2A6;text-align:center;font-weight:900;">${escapeHtmlForPrint(r.classLabel)}</td>
                   ${dailyCellsHtml}
-                  <td style="text-align:center;${avgColor}">${r.weeklyTotalAvg} 分</td>
+                  <td style="border:1px solid #B8B2A6;border-right:1.5px solid #8E887C;text-align:center;${avgColor}">${r.weeklyTotalAvg} 分</td>
                 </tr>
               `;
             }).join('');
 
             return `
-              <div style="font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;${pageBreakStyle}">
-                <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #2C2C2A;padding-bottom:8px;margin-bottom:10px;">
+              <div class="print-report-page" style="font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;box-sizing:border-box;width:100%;margin:0;padding:14mm 12mm 12mm 12mm;${pageBreakStyle}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #2C2C2A;padding-bottom:8px;margin:0 0 10px 0;">
                   <div>
                     <div style="font-size:18px;font-weight:900;letter-spacing:0.5px;">國立秀水高工－校園環境評分週排名報表（${escapeHtmlForPrint(grp.grade)}）</div>
                     <div style="font-size:12px;color:#555;margin-top:3px;">
-                      統計日期：<strong>${escapeHtmlForPrint(weekLabel)}</strong> ｜ 組別：<strong>${escapeHtmlForPrint(grp.grade)}</strong>（共 ${rows.length} 班 · 年級週平均：<strong>${grp.gradeWeeklyAvg} 分</strong> · 第 ${gIdx + 1}/${groups.length} 表）
+                      統計日期：<strong>${escapeHtmlForPrint(weekLabel)}</strong> ｜ 組別：<strong>${escapeHtmlForPrint(grp.grade)}</strong>
                     </div>
                   </div>
-                  <div style="font-size:11px;color:#666;text-align:right;">
-                    <div>基準分數：${safeBaseScore.value} 分</div>
-                    <div>列印時間：${escapeHtmlForPrint(printedAt)}</div>
+                  <div style="font-size:11px;color:#666;text-align:right;line-height:1.45;">
+                    <div>頁次：第 ${pageNumber} 頁 / 共 ${totalPages} 頁</div>
                   </div>
                 </div>
-                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                <table style="width:100%;box-sizing:border-box;border-collapse:collapse;border:1px solid #B8B2A6;border-right:1.5px solid #8E887C;font-size:12px;">
                   <thead>
                     <tr style="background-color:#EFECE6;">
                       <th style="border:1px solid #B8B2A6;padding:7px 6px;width:105px;">名次</th>
                       <th style="border:1px solid #B8B2A6;padding:7px 6px;width:90px;">班級</th>
                       ${dayHeaderHtml}
-                      <th style="border:1px solid #B8B2A6;padding:7px 6px;width:95px;">週平均</th>
+                      <th style="border:1px solid #B8B2A6;border-right:1.5px solid #8E887C;padding:7px 6px;width:95px;">週平均</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -6253,11 +6359,10 @@
             return;
           }
           const weekLabel = selectedWeekObj.value ? selectedWeekObj.value.label : `第 ${selectedWeekNumber.value} 週`;
-          const now = new Date();
-          const printedAt = `${getTodayDateString()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const printedDate = getTodayDateString();
           printWeeklyReportPreviewModal.value = {
             weekLabel,
-            printedAt,
+            printedDate,
             groups
           };
         }
@@ -6276,67 +6381,48 @@
           }
           printSheet.innerHTML = sheetHtml;
 
-          const fullDocHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>各年級週排名報表_${escapeHtmlForPrint(payload.weekLabel)}</title><style>@page{size:A4 portrait;margin:12mm;}body{margin:0;padding:8px;background:#fff;font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}td,th{border:1px solid #B8B2A6;padding:6px 8px;}</style></head><body>${sheetHtml}</body></html>`;
-
-          let printFrame = document.getElementById('daily-report-print-iframe');
-          if (printFrame) printFrame.remove();
-          printFrame = document.createElement('iframe');
-          printFrame.id = 'daily-report-print-iframe';
-          printFrame.style.position = 'fixed';
-          printFrame.style.right = '0';
-          printFrame.style.bottom = '0';
-          printFrame.style.width = '1px';
-          printFrame.style.height = '1px';
-          printFrame.style.opacity = '0.01';
-          printFrame.style.pointerEvents = 'none';
-          printFrame.style.border = '0';
-          document.body.appendChild(printFrame);
-
-          let triggered = false;
-          const runFallbackWindowPrint = () => {
-            document.body.classList.add('is-printing-daily-report');
-            const cleanup = () => {
-              document.body.classList.remove('is-printing-daily-report');
-              window.removeEventListener('afterprint', cleanup);
-            };
-            window.addEventListener('afterprint', cleanup);
-            try {
-              window.focus();
-              window.print();
-              setTimeout(cleanup, 1500);
-            } catch (err) {
-              cleanup();
-              openStandaloneWeeklyPrintWindow();
-            }
-          };
+          const fullDocHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title></title><style>@page{size:A4 portrait;margin:0;}*{box-sizing:border-box;}html,body{margin:0;padding:0;background:#fff;font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}table{width:100%;border-collapse:collapse;border:1px solid #B8B2A6;border-right:1.5px solid #8E887C;}td,th{border:1px solid #B8B2A6;padding:6px 8px;}th:last-child,td:last-child{border-right:1.5px solid #8E887C !important;}</style></head><body>${sheetHtml}</body></html>`;
 
           try {
-            const frameDoc = printFrame.contentWindow?.document || printFrame.contentDocument;
-            if (!frameDoc || !printFrame.contentWindow) {
-              runFallbackWindowPrint();
+            let printFrame = document.getElementById('daily-report-print-iframe');
+            if (printFrame) printFrame.remove();
+            printFrame = document.createElement('iframe');
+            printFrame.id = 'daily-report-print-iframe';
+            printFrame.style.position = 'fixed';
+            printFrame.style.right = '0';
+            printFrame.style.bottom = '0';
+            printFrame.style.width = '1px';
+            printFrame.style.height = '1px';
+            printFrame.style.opacity = '0.01';
+            printFrame.style.pointerEvents = 'none';
+            printFrame.style.border = '0';
+            document.body.appendChild(printFrame);
+
+            const frameWin = printFrame.contentWindow;
+            const frameDoc = frameWin?.document || printFrame.contentDocument;
+            if (frameDoc && frameWin) {
+              frameDoc.open();
+              frameDoc.write(fullDocHtml);
+              frameDoc.close();
+              frameWin.focus();
+              frameWin.print();
               return;
             }
-            frameDoc.open();
-            frameDoc.write(fullDocHtml);
-            frameDoc.close();
+          } catch (e) {}
 
-            setTimeout(() => {
-              try {
-                if (triggered) return;
-                triggered = true;
-                const fw = printFrame.contentWindow;
-                fw.focus();
-                if (typeof fw.print === 'function') {
-                  fw.print();
-                } else {
-                  runFallbackWindowPrint();
-                }
-              } catch (e) {
-                runFallbackWindowPrint();
-              }
-            }, 180);
-          } catch (e) {
-            runFallbackWindowPrint();
+          document.body.classList.add('is-printing-daily-report');
+          const cleanup = () => {
+            document.body.classList.remove('is-printing-daily-report');
+            window.removeEventListener('afterprint', cleanup);
+          };
+          window.addEventListener('afterprint', cleanup);
+          try {
+            window.focus();
+            window.print();
+            setTimeout(cleanup, 1500);
+          } catch (err) {
+            cleanup();
+            openStandaloneWeeklyPrintWindow();
           }
         }
 
@@ -6344,27 +6430,45 @@
           const payload = printWeeklyReportPreviewModal.value;
           if (!payload) return;
           const sheetHtml = buildWeeklyPrintSheetHtml(payload);
-          const fullHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>各年級週排名報表_${escapeHtmlForPrint(payload.weekLabel)}</title><style>@page{size:A4 portrait;margin:12mm;}body{margin:12px;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}td,th{border:1px solid #B8B2A6;padding:6px 8px;}@media print{body{margin:0;}}</style></head><body>${sheetHtml}<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},180);};<\/script></body></html>`;
+          const fullHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title></title><style>@page{size:A4 portrait;margin:0;}*{box-sizing:border-box;}html,body{margin:0;padding:0;background:#fff;font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{padding:12px;}.print-report-page{margin-bottom:24px;}.print-report-page:last-child{margin-bottom:0;}table{width:100%;border-collapse:collapse;border:1px solid #B8B2A6;border-right:1.5px solid #8E887C;}td,th{border:1px solid #B8B2A6;padding:6px 8px;}th:last-child,td:last-child{border-right:1.5px solid #8E887C !important;}@media print{body{margin:0 !important;padding:0 !important;}.print-report-page{margin:0 !important;}.no-print-bar{display:none!important;}}</style></head><body><div class="no-print-bar" style="margin-bottom:12px;padding:10px 14px;background:#F7F6F2;border:1px solid #E4E0D8;border-radius:12px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:800;">各年級週排名報表列印視窗</span><button type="button" onclick="window.focus();window.print();" style="padding:7px 16px;background:#5B7A67;color:#fff;border:none;border-radius:8px;font-weight:800;cursor:pointer;">立即列印</button></div>${sheetHtml}<script>window.addEventListener('load',function(){setTimeout(function(){try{window.focus();window.print();}catch(e){}},120);});<\/script></body></html>`;
+
+          try {
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const blobUrl = URL.createObjectURL(blob);
+            const blobPopup = window.open(blobUrl, '_blank', 'width=980,height=780');
+            if (blobPopup) {
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+              return;
+            }
+            URL.revokeObjectURL(blobUrl);
+          } catch (e) {}
 
           const popup = window.open('', '_blank', 'width=980,height=780');
           if (popup && popup.document) {
             popup.document.open();
             popup.document.write(fullHtml);
             popup.document.close();
-          } else {
-            showToast('瀏覽器阻擋了新視窗，請確認瀏覽器列印設定或允許彈出視窗。', 'warning');
+            popup.focus();
+            try {
+              popup.print();
+            } catch (e) {}
+            return;
           }
+
+          showToast('瀏覽器阻擋了彈出視窗，已改為直接呼叫本頁列印。', 'info');
+          executePrintWeeklyFromPreviewModal();
         }
 
         function buildDailyPrintSheetHtml(payload) {
           const groups = payload?.groups || [];
           const targetDate = payload?.targetDate || getTodayDateString();
           const weekLabel = payload?.weekLabel || `第 ${selectedWeekNumber.value} 週`;
-          const printedAt = payload?.printedAt || getTodayDateString();
+          const totalPages = groups.length;
 
           return groups.map((grp, gIdx) => {
             const rows = grp.rows || [];
-            const pageBreakStyle = gIdx < groups.length - 1 ? 'page-break-after:always;break-after:page;margin-bottom:24px;' : '';
+            const pageNumber = gIdx + 1;
+            const pageBreakStyle = gIdx < totalPages - 1 ? 'page-break-after:always;break-after:page;' : '';
             const tableRowsHtml = rows.map((r, idx) => {
               const bgStyle = dailyRowColorBanding.value && idx % 2 === 1 ? 'background-color:#F6F5F0;' : 'background-color:#FFFFFF;';
               const fmtScore = val => (val !== null && val !== undefined ? `${val} 分` : '未評');
@@ -6387,17 +6491,16 @@
             }).join('');
 
             return `
-              <div style="font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;${pageBreakStyle}">
-                <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #2C2C2A;padding-bottom:8px;margin-bottom:10px;">
+              <div class="print-report-page" style="font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;box-sizing:border-box;width:100%;margin:0;padding:12mm 10mm 10mm 10mm;${pageBreakStyle}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #2C2C2A;padding-bottom:8px;margin:0 0 10px 0;">
                   <div>
                     <div style="font-size:18px;font-weight:900;letter-spacing:0.5px;">國立秀水高工－校園環境評分當日合併報表（${escapeHtmlForPrint(grp.grade)}）</div>
                     <div style="font-size:12px;color:#555;margin-top:3px;">
-                      巡檢日期：<strong>${escapeHtmlForPrint(targetDate)}</strong> ｜ 週次：<strong>${escapeHtmlForPrint(weekLabel)}</strong> ｜ 組別：<strong>${escapeHtmlForPrint(grp.grade)}</strong>（共 ${rows.length} 班 · 第 ${gIdx + 1}/${groups.length} 表）
+                      巡檢日期：<strong>${escapeHtmlForPrint(targetDate)}</strong> ｜ 週次：<strong>${escapeHtmlForPrint(weekLabel)}</strong> ｜ 組別：<strong>${escapeHtmlForPrint(grp.grade)}</strong>
                     </div>
                   </div>
-                  <div style="font-size:11px;color:#666;text-align:right;">
-                    <div>基準分數：${safeBaseScore.value} 分</div>
-                    <div>列印時間：${escapeHtmlForPrint(printedAt)}</div>
+                  <div style="font-size:11px;color:#666;text-align:right;line-height:1.45;">
+                    <div>頁次：第 ${pageNumber} 頁 / 共 ${totalPages} 頁</div>
                   </div>
                 </div>
                 <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
@@ -6445,14 +6548,13 @@
           }
 
           const weekLabel = selectedWeekObj.value ? selectedWeekObj.value.label : `第 ${selectedWeekNumber.value} 週`;
-          const now = new Date();
-          const printedAt = `${getTodayDateString()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const printedDate = getTodayDateString();
           const totalCount = groups.reduce((acc, g) => acc + g.rows.length, 0);
 
           printReportPreviewModal.value = {
             targetDate,
             weekLabel,
-            printedAt,
+            printedDate,
             totalCount,
             groups
           };
@@ -6472,70 +6574,52 @@
           }
           printSheet.innerHTML = sheetHtml;
 
-          const fullDocHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>當日合併報表_${escapeHtmlForPrint(payload.targetDate)}</title><style>@page{size:A4 landscape;margin:10mm;}body{margin:0;padding:8px;background:#fff;font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}td,th{border:1px solid #B8B2A6;padding:5px 6px;}</style></head><body>${sheetHtml}</body></html>`;
+          const fullDocHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title></title><style>@page{size:A4 landscape;margin:0;}*{box-sizing:border-box;}html,body{margin:0;padding:0;background:#fff;font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}td,th{border:1px solid #B8B2A6;padding:5px 6px;}</style></head><body>${sheetHtml}</body></html>`;
 
-          // 優先透過隱藏 iframe 觸發獨立文件列印，避免被父頁面滾動容器或沙盒限制阻擋
-          let printFrame = document.getElementById('daily-report-print-iframe');
-          if (printFrame) {
-            printFrame.remove();
-          }
-          printFrame = document.createElement('iframe');
-          printFrame.id = 'daily-report-print-iframe';
-          printFrame.style.position = 'fixed';
-          printFrame.style.right = '0';
-          printFrame.style.bottom = '0';
-          printFrame.style.width = '1px';
-          printFrame.style.height = '1px';
-          printFrame.style.opacity = '0.01';
-          printFrame.style.pointerEvents = 'none';
-          printFrame.style.border = '0';
-          document.body.appendChild(printFrame);
-
-          let triggered = false;
-          const runFallbackWindowPrint = () => {
-            document.body.classList.add('is-printing-daily-report');
-            const cleanup = () => {
-              document.body.classList.remove('is-printing-daily-report');
-              window.removeEventListener('afterprint', cleanup);
-            };
-            window.addEventListener('afterprint', cleanup);
-            try {
-              window.focus();
-              window.print();
-              setTimeout(cleanup, 1500);
-            } catch (err) {
-              cleanup();
-              openStandalonePrintWindow();
-            }
-          };
-
+          // 優先使用專屬隱藏列印 iframe（避免部分沙盒環境封鎖主視窗 window.print() 導致無反應）
           try {
-            const frameDoc = printFrame.contentWindow?.document || printFrame.contentDocument;
-            if (!frameDoc || !printFrame.contentWindow) {
-              runFallbackWindowPrint();
+            let printFrame = document.getElementById('daily-report-print-iframe');
+            if (printFrame) printFrame.remove();
+            printFrame = document.createElement('iframe');
+            printFrame.id = 'daily-report-print-iframe';
+            printFrame.style.position = 'fixed';
+            printFrame.style.right = '0';
+            printFrame.style.bottom = '0';
+            printFrame.style.width = '1px';
+            printFrame.style.height = '1px';
+            printFrame.style.opacity = '0.01';
+            printFrame.style.pointerEvents = 'none';
+            printFrame.style.border = '0';
+            document.body.appendChild(printFrame);
+
+            const frameWin = printFrame.contentWindow;
+            const frameDoc = frameWin?.document || printFrame.contentDocument;
+            if (frameDoc && frameWin) {
+              frameDoc.open();
+              frameDoc.write(fullDocHtml);
+              frameDoc.close();
+              frameWin.focus();
+              frameWin.print();
               return;
             }
-            frameDoc.open();
-            frameDoc.write(fullDocHtml);
-            frameDoc.close();
+          } catch (e) {}
 
-            setTimeout(() => {
-              try {
-                if (triggered) return;
-                triggered = true;
-                const fw = printFrame.contentWindow;
-                fw.focus();
-                if (typeof fw.print === 'function') {
-                  fw.print();
-                } else {
-                  runFallbackWindowPrint();
-                }
-              } catch (e) {
-                runFallbackWindowPrint();
-              }
-            }, 180);
-          } catch (e) {
-            runFallbackWindowPrint();
+          // 備援 1：使用主視窗 @media print 樣式彈出預覽列印
+          document.body.classList.add('is-printing-daily-report');
+          const cleanup = () => {
+            document.body.classList.remove('is-printing-daily-report');
+            window.removeEventListener('afterprint', cleanup);
+          };
+          window.addEventListener('afterprint', cleanup);
+
+          try {
+            window.focus();
+            window.print();
+            setTimeout(cleanup, 1500);
+          } catch (err) {
+            cleanup();
+            // 備援 2：開新視窗並直接喚起預覽列印
+            openStandalonePrintWindow();
           }
         }
 
@@ -6543,32 +6627,33 @@
           const payload = printReportPreviewModal.value;
           if (!payload) return;
           const sheetHtml = buildDailyPrintSheetHtml(payload);
-          const fullHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>當日合併報表_${escapeHtmlForPrint(payload.targetDate)}</title><style>@page{size:A4 landscape;margin:10mm;}body{margin:12px;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}td,th{border:1px solid #B8B2A6;padding:5px 6px;}@media print{body{margin:0;}}</style></head><body>${sheetHtml}<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},180);};<\/script></body></html>`;
+          const fullHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title></title><style>@page{size:A4 landscape;margin:0;}*{box-sizing:border-box;}html,body{margin:0;padding:0;background:#fff;font-family:'Noto Sans TC','Inter',system-ui,sans-serif;color:#2C2C2A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{padding:12px;}.print-report-page{margin-bottom:24px;}.print-report-page:last-child{margin-bottom:0;}table{width:100%;border-collapse:collapse;border:1px solid #B8B2A6;border-right:1.5px solid #8E887C;}td,th{border:1px solid #B8B2A6;padding:5px 6px;}th:last-child,td:last-child{border-right:1.5px solid #8E887C !important;}@media print{body{margin:0 !important;padding:0 !important;}.print-report-page{margin:0 !important;}.no-print-bar{display:none!important;}}</style></head><body><div class="no-print-bar" style="margin-bottom:12px;padding:10px 14px;background:#F7F6F2;border:1px solid #E4E0D8;border-radius:12px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:800;">當日合併報表列印視窗（紙張方向：A4 橫式）</span><button type="button" onclick="window.focus();window.print();" style="padding:7px 16px;background:#5B7A67;color:#fff;border:none;border-radius:8px;font-weight:800;cursor:pointer;">立即列印</button></div>${sheetHtml}<script>window.addEventListener('load',function(){setTimeout(function(){try{window.focus();window.print();}catch(e){}},120);});<\/script></body></html>`;
 
+          try {
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const blobUrl = URL.createObjectURL(blob);
+            const blobPopup = window.open(blobUrl, '_blank', 'width=1120,height=780');
+            if (blobPopup) {
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+              return;
+            }
+            URL.revokeObjectURL(blobUrl);
+          } catch (e) {}
+
+          // 同步開啟獨立預覽列印視窗並立即呼叫 print()，確保在使用者點擊事件當下觸發預覽列印
           const popup = window.open('', '_blank', 'width=1120,height=780');
           if (popup && popup.document) {
             popup.document.open();
             popup.document.write(fullHtml);
             popup.document.close();
-          } else {
-            showToast('瀏覽器阻擋了新視窗，請確認瀏覽器列印設定或允許彈出視窗。', 'warning');
+            popup.focus();
+            try {
+              popup.print();
+            } catch (e) {}
+            return;
           }
-        }
 
-        function openStandalonePrintWindow() {
-          const payload = printReportPreviewModal.value;
-          if (!payload) return;
-          const sheetHtml = buildDailyPrintSheetHtml(payload);
-          const fullHtml = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>當日合併報表_${escapeHtmlForPrint(payload.targetDate)}</title><style>@page{size:A4 landscape;margin:10mm;}body{margin:12px;padding:0;background:#fff;}td,th{border:1px solid #B8B2A6;padding:5px 6px;}@media print{body{margin:0;}}</style></head><body>${sheetHtml}<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},180);};<\/script></body></html>`;
-
-          const popup = window.open('', '_blank', 'width=1120,height=780');
-          if (popup && popup.document) {
-            popup.document.open();
-            popup.document.write(fullHtml);
-            popup.document.close();
-          } else {
-            showToast('瀏覽器阻擋了新視窗，請點選「立即列印（A4 橫式）」或允許彈出視窗。', 'warning');
-          }
+          showToast('瀏覽器阻擋了彈出視窗，請允許彈出視窗或按 Ctrl+P / Cmd+P 列印。', 'warning');
         }
 
         function getMapButtonClass(targetId, extraClass = '') {
@@ -6590,24 +6675,46 @@
           return [
             'map-node-btn',
             target?.category === '內掃' ? 'map-btn-indoor' : 'map-btn-outdoor',
-            extraClass,
-            isClassNameEditMode.value ? 'is-editing-mode' : '',
             isSelected ? 'is-selected' : '',
             dimmed ? 'is-dimmed' : '',
             isMine ? 'is-highlighted-mine' : '',
-            isScored ? 'is-mine-scored' : '',
+            isScored && isMine ? 'is-mine-scored' : '',
             otherSemi ? 'is-other-semitransparent' : '',
-            disabledForInspector ? 'is-disabled-for-inspector' : ''
+            disabledForInspector ? 'is-disabled-for-inspector' : '',
+            isClassNameEditMode.value ? 'is-editing-mode' : '',
+            extraClass
           ];
         }
 
         function selectTargetFromMap(targetId, shouldScroll = true) {
           const target = getTargetById(targetId);
           if (!target) return;
-          if (verifiedInspector.value) {
+
+          if (verifiedInspector.value && !isClassNameEditMode.value) {
             const assigned = verifiedInspector.value.assignedTargets || [];
-            if (!assigned.includes(targetId)) {
-              showToast(`「${target.name}」非 ${verifiedInspector.value.name} 負責區域，無法點選評分。`, 'warning');
+            const pairedOutId = String(target.id || '').startsWith('in-sp-')
+              ? target.id.replace('in-sp-', 'out-sp-')
+              : '';
+            const isAllowed = assigned.includes(target.id) || (pairedOutId && assigned.includes(pairedOutId));
+            if (!isAllowed) {
+              showToast(`目前登入的「${verifiedInspector.value.name}」並未負責「${target.name}」。`, 'warning');
+              return;
+            }
+          }
+
+          if (String(target.id || '').startsWith('in-sp-')) {
+            const pairedOutId = target.id.replace('in-sp-', 'out-sp-');
+            const assigned = verifiedInspector.value ? (verifiedInspector.value.assignedTargets || []) : [];
+            const hasIndoor = !verifiedInspector.value || assigned.includes(target.id);
+            const hasOutdoor = assigned.includes(pairedOutId);
+            if (!hasIndoor && hasOutdoor) {
+              selectedTargetId.value = pairedOutId;
+              form.category = '外掃';
+              resetCurrentScoringDraft();
+              if (shouldScroll) {
+                const el = document.getElementById('scoring-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
               return;
             }
           }
@@ -6630,6 +6737,15 @@
 
         function switchInspectionCategory(cat) {
           form.category = cat;
+          // 若目前選取的是綜合職能學習區，切換內掃/外掃類別時自動對應到該區的內掃或外掃目標
+          const curId = String(selectedTargetId.value || '');
+          if (cat === '外掃' && curId.startsWith('in-sp-')) {
+            const outId = curId.replace('in-sp-', 'out-sp-');
+            if (getTargetById(outId)) selectedTargetId.value = outId;
+          } else if (cat === '內掃' && curId.startsWith('out-sp-')) {
+            const inId = curId.replace('out-sp-', 'in-sp-');
+            if (getTargetById(inId)) selectedTargetId.value = inId;
+          }
           resetCurrentScoringDraft();
         }
 
@@ -6675,21 +6791,11 @@
               uploaded: false
             };
             rulePhotos[rule.id] = photoObj;
-            if (cloudConfig.appsScriptUrl) {
-              uploadPhotoToDrive(photoObj);
-            }
           } catch (err) {
             showToast('讀取照片失敗，請重試。', 'error');
           } finally {
             if (event && event.target) event.target.value = '';
           }
-        }
-
-        async function uploadSingleRulePhoto(ruleId) {
-          const p = rulePhotos[ruleId];
-          if (!p) return;
-          const ok = await uploadPhotoToDrive(p);
-          showToast(ok ? '照片已同步歸檔。' : '照片同步失敗，請檢查雲端設定。', ok ? 'success' : 'warning');
         }
 
         function removeRulePhoto(ruleId) {
@@ -6710,9 +6816,6 @@
                 uploaded: false
               };
               generalPhotos.value.push(gp);
-              if (cloudConfig.appsScriptUrl) {
-                uploadPhotoToDrive(gp);
-              }
             } catch (err) {
               // 略過單張讀取失敗
             }
@@ -6759,7 +6862,8 @@
             ];
 
             if (cloudConfig.appsScriptUrl && collectedPhotos.length > 0) {
-              await runWithConcurrencyLimit(collectedPhotos, 2, p => uploadPhotoToDrive(p));
+              // 改為單線循序上傳（concurrency = 1），避免同時建立重複的同名「外掃檢查」或日期資料夾
+              await runWithConcurrencyLimit(collectedPhotos, 1, p => uploadPhotoToDrive(p));
             }
 
             const now = new Date();
@@ -6892,13 +6996,24 @@ function doPost(e) {
     return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
   }
   if (body.action === 'uploadPhoto') {
-    var root = body.parentFolderId ? DriveApp.getFolderById(body.parentFolderId) : DriveApp.getRootFolder();
-    var catFolder = getOrCreateSubFolder_(root, body.categoryFolder || '環境檢查');
-    var dateFolder = getOrCreateSubFolder_(catFolder, body.dateFolder || '未分類日期');
-    var bytes = Utilities.base64Decode(body.base64Data || '');
-    var blob = Utilities.newBlob(bytes, body.mimeType || 'image/jpeg', body.fileName || 'photo.jpg');
-    var created = dateFolder.createFile(blob);
-    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', fileId: created.getId() })).setMimeType(ContentService.MimeType.JSON);
+    // 使用 LockService 確保同一時間只有一個請求建立／查詢資料夾，徹底避免產生兩個同名資料夾
+    var lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    try {
+      var root = body.parentFolderId ? DriveApp.getFolderById(body.parentFolderId) : DriveApp.getRootFolder();
+      var catFolder = getOrCreateSubFolder_(root, String(body.categoryFolder || '環境檢查').trim());
+      var dateFolder = getOrCreateSubFolder_(catFolder, String(body.dateFolder || '未分類日期').trim());
+      var targetFolder = dateFolder;
+      if (body.targetFolderName) {
+        targetFolder = getOrCreateSubFolder_(dateFolder, String(body.targetFolderName).trim());
+      }
+      var bytes = Utilities.base64Decode(body.base64Data || '');
+      var blob = Utilities.newBlob(bytes, body.mimeType || 'image/jpeg', body.fileName || 'photo.jpg');
+      var created = targetFolder.createFile(blob);
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', fileId: created.getId() })).setMimeType(ContentService.MimeType.JSON);
+    } finally {
+      lock.releaseLock();
+    }
   }
   return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
 }
@@ -6911,9 +7026,10 @@ function getOrCreateSyncFile_() {
 }
 
 function getOrCreateSubFolder_(parent, folderName) {
-  var folders = parent.getFoldersByName(folderName);
+  var cleanName = String(folderName || '').trim();
+  var folders = parent.getFoldersByName(cleanName);
   if (folders.hasNext()) return folders.next();
-  return parent.createFolder(folderName);
+  return parent.createFolder(cleanName);
 }`;
 
         const shareableSyncUrl = computed(() => {
@@ -7060,16 +7176,30 @@ function getOrCreateSubFolder_(parent, folderName) {
             if (state.serviceHourBonusHistory && typeof state.serviceHourBonusHistory === 'object') {
               Object.assign(serviceHourBonusHistory, state.serviceHourBonusHistory);
             }
+            const legacyMapPatch = {
+              'out-bot-arch': { old: '三建乙', next: '三營造', area: '建築大樓與實習工場' },
+              'out-bot-driveway': { old: '三模丙', next: '三室設', area: '大門車道' },
+              'out-bot-garden': { old: '三圖乙', next: '三機加', area: '花園與映月池' }
+            };
             if (state.customClassNames && typeof state.customClassNames === 'object') {
               Object.keys(state.customClassNames).forEach(tid => {
                 const t = getTargetById(tid);
                 const c = state.customClassNames[tid];
                 if (t && c) {
-                  if (c.shortLabel) t.shortLabel = c.shortLabel;
-                  if (c.classLabel) t.classLabel = c.classLabel;
-                  if (c.roomLabel !== undefined) t.roomLabel = c.roomLabel;
-                  if (c.name) t.name = c.name;
-                  t.grade = inferGradeFromClassLabel(t.classLabel, t.grade);
+                  const patch = legacyMapPatch[tid];
+                  if (patch && c.shortLabel === patch.old) {
+                    t.shortLabel = patch.next;
+                    t.classLabel = patch.next;
+                    t.name = `${patch.area}（${patch.next}）`;
+                  } else {
+                    if (c.shortLabel) t.shortLabel = c.shortLabel;
+                    if (c.classLabel) t.classLabel = c.classLabel;
+                    if (c.roomLabel !== undefined) t.roomLabel = c.roomLabel;
+                    if (c.name) t.name = c.name;
+                  }
+                  t.grade = (String(t.id || '').startsWith('in-sp-') || String(t.id || '').startsWith('out-sp-'))
+                    ? '綜能科'
+                    : inferGradeFromClassLabel(t.classLabel, t.grade);
                 }
               });
             }
@@ -7478,10 +7608,8 @@ function getOrCreateSubFolder_(parent, folderName) {
           currentCloudFolderDisplay,
           previewPhotoFileNameExample,
           handleRulePhotoCapture,
-          uploadSingleRulePhoto,
           removeRulePhoto,
           handleGeneralPhotoCapture,
-          uploadGeneralPhoto,
           resetCurrentScoringDraft,
           skipToNextTarget,
           submitInspectionRecord,
@@ -7601,6 +7729,8 @@ function getOrCreateSubFolder_(parent, folderName) {
           resetInspectorPortalPasswordSetting,
           inspectorPortalPasswordModal,
           inspectorPortalPasswordInput,
+          showInspectorPortalPassword,
+          inspectorPortalAuthenticated,
           cancelInspectorPortalPasswordModal,
           submitInspectorPortalPassword,
           defaultLeaderEditPassword: DEFAULT_LEADER_EDIT_PASSWORD,
