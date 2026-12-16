@@ -416,7 +416,7 @@
          系統首頁：三大核心功能入口（「衛糾評分滴家、班級查詢、衛生組ㄉ窩」）
     ====================================================================== -->
     <main v-if="activeMainTab === 'home'" class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      <section class="bg-white rounded-3xl border border-muji-border p-6 sm:p-8 shadow-2xs space-y-6">
+      <section class="relative bg-white rounded-3xl border border-muji-border p-6 sm:p-8 pb-16 sm:pb-16 shadow-2xs space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-muji-border">
           <div class="space-y-1.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-muji-sageDark border border-muji-sage/30 text-xs font-extrabold">
@@ -497,6 +497,28 @@
               <lucide-icon name="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></lucide-icon>
             </div>
           </button>
+        </div>
+
+        <!-- 右下角：系統瀏覽人數與即時線上人數統計膠囊 -->
+        <div class="absolute bottom-4 right-5 sm:bottom-5 sm:right-7 flex flex-wrap items-center justify-end gap-2">
+          <div
+            title="系統累計瀏覽人次"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muji-bg border border-muji-border text-xs font-extrabold text-muji-text shadow-2xs">
+            <lucide-icon name="eye" class="w-3.5 h-3.5 text-muji-slate"></lucide-icon>
+            <span class="text-muji-muted">瀏覽人數</span>
+            <span class="font-black text-muji-text tabular-nums">{{ totalPageViews.toLocaleString() }}</span>
+          </div>
+
+          <div
+            title="目前即時在線人數"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50/90 border border-muji-sage/35 text-xs font-extrabold text-muji-sageDark shadow-2xs">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            </span>
+            <span>線上人數</span>
+            <span class="font-black text-muji-sageDark tabular-nums">{{ onlineUserCount }}</span>
+          </div>
         </div>
       </section>
     </main>
@@ -2046,7 +2068,7 @@
 
             <!-- 3. 輸入查詢密碼 -->
             <div class="md:col-span-4 min-w-0">
-              <label class="block text-xs font-extrabold text-muji-muted mb-1.5">3. 輸入查詢密碼（首次預設 0000）</label>
+              <label class="block text-xs font-extrabold text-muji-muted mb-1.5">3. 輸入查詢密碼</label>
               <div class="relative flex items-center">
                 <input
                   v-model="classQueryPasswordInput"
@@ -4491,62 +4513,62 @@
 
         const DEFAULT_TARGETS_SEED = [
           // 綜合職能學習區（6 班內掃，依照片：上排 一綜甲、二綜甲、三綜甲；下排 空、二綜乙、三綜乙）
-          { id: 'in-sp-1a', shortLabel: '一綜甲', classLabel: '一綜甲', name: '一綜甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-2a', shortLabel: '二綜甲', classLabel: '二綜甲', name: '二綜甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-3a', shortLabel: '三綜甲', classLabel: '三綜甲', name: '三綜甲 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-1a', shortLabel: '一綜甲', classLabel: '一綜甲', name: '一綜甲 教室', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-2a', shortLabel: '二綜甲', classLabel: '二綜甲', name: '二綜甲 教室', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-3a', shortLabel: '三綜甲', classLabel: '三綜甲', name: '三綜甲 教室', category: '內掃', grade: '綜能科' },
           { id: 'in-sp-1b', shortLabel: '空', classLabel: '空', name: '空（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-2b', shortLabel: '二綜乙', classLabel: '二綜乙', name: '二綜乙 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
-          { id: 'in-sp-3b', shortLabel: '三綜乙', classLabel: '三綜乙', name: '三綜乙 教室（綜合職能區）', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-2b', shortLabel: '二綜乙', classLabel: '二綜乙', name: '二綜乙 教室', category: '內掃', grade: '綜能科' },
+          { id: 'in-sp-3b', shortLabel: '三綜乙', classLabel: '三綜乙', name: '三綜乙 教室', category: '內掃', grade: '綜能科' },
 
           // 綜合職能學習區（6 班外掃責任區選項）
-          { id: 'out-sp-1a', shortLabel: '一綜甲', classLabel: '一綜甲', name: '綜合職能學習區外掃（一綜甲）', category: '外掃', grade: '綜能科' },
-          { id: 'out-sp-2a', shortLabel: '二綜甲', classLabel: '二綜甲', name: '綜合職能學習區外掃（二綜甲）', category: '外掃', grade: '綜能科' },
-          { id: 'out-sp-3a', shortLabel: '三綜甲', classLabel: '三綜甲', name: '綜合職能學習區外掃（三綜甲）', category: '外掃', grade: '綜能科' },
-          { id: 'out-sp-1b', shortLabel: '空', classLabel: '空', name: '綜合職能學習區外掃（空）', category: '外掃', grade: '綜能科' },
-          { id: 'out-sp-2b', shortLabel: '二綜乙', classLabel: '二綜乙', name: '綜合職能學習區外掃（二綜乙）', category: '外掃', grade: '綜能科' },
-          { id: 'out-sp-3b', shortLabel: '三綜乙', classLabel: '三綜乙', name: '綜合職能學習區外掃（三綜乙）', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-1a', shortLabel: '一綜甲', classLabel: '一綜甲', name: '綜能科外掃(一綜甲)', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-2a', shortLabel: '二綜甲', classLabel: '二綜甲', name: '綜能科外掃(二綜甲)', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-3a', shortLabel: '三綜甲', classLabel: '三綜甲', name: '綜能科外掃(三綜甲)', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-1b', shortLabel: '空', classLabel: '空', name: '綜能科外掃(空)', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-2b', shortLabel: '二綜乙', classLabel: '二綜乙', name: '綜能科外掃(二綜乙)', category: '外掃', grade: '綜能科' },
+          { id: 'out-sp-3b', shortLabel: '三綜乙', classLabel: '三綜乙', name: '綜能科外掃(三綜乙)', category: '外掃', grade: '綜能科' },
 
           // 至美樓 12 班內掃
-          { id: 'in-zm-3f-1', shortLabel: '一室設', classLabel: '一室設', name: '一室設 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-2f-1', shortLabel: '一機加', classLabel: '一機加', name: '一機加 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-1f-1', shortLabel: '一機丙', classLabel: '一機丙', name: '一機丙 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-3f-2', shortLabel: '一建築', classLabel: '一建築', name: '一建築 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-2f-2', shortLabel: '一機乙', classLabel: '一機乙', name: '一機乙 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-1f-2', shortLabel: '一模丙', classLabel: '一模丙', name: '一模丙 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-3f-3', shortLabel: '一電乙', classLabel: '一電乙', name: '一電乙 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-2f-3', shortLabel: '一機甲', classLabel: '一機甲', name: '一機甲 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-1f-3', shortLabel: '一電修', classLabel: '一電修', name: '一電修 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-3f-4', shortLabel: '一電甲', classLabel: '一電甲', name: '一電甲 教室（至美樓 3F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-2f-4', shortLabel: '一製圖', classLabel: '一製圖', name: '一製圖 教室（至美樓 2F）', category: '內掃', grade: '一年級' },
-          { id: 'in-zm-1f-4', shortLabel: '一營造', classLabel: '一營造', name: '一營造 教室（至美樓 1F）', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-1', shortLabel: '一室設', classLabel: '一室設', name: '一室設 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-1', shortLabel: '一機加', classLabel: '一機加', name: '一機加 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-1', shortLabel: '一機丙', classLabel: '一機丙', name: '一機丙 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-2', shortLabel: '一建築', classLabel: '一建築', name: '一建築 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-2', shortLabel: '一機乙', classLabel: '一機乙', name: '一機乙 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-2', shortLabel: '一模丙', classLabel: '一模丙', name: '一模丙 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-3', shortLabel: '一電乙', classLabel: '一電乙', name: '一電乙 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-3', shortLabel: '一機甲', classLabel: '一機甲', name: '一機甲 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-3', shortLabel: '一電修', classLabel: '一電修', name: '一電修 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-3f-4', shortLabel: '一電甲', classLabel: '一電甲', name: '一電甲 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-2f-4', shortLabel: '一製圖', classLabel: '一製圖', name: '一製圖 教室', category: '內掃', grade: '一年級' },
+          { id: 'in-zm-1f-4', shortLabel: '一營造', classLabel: '一營造', name: '一營造 教室', category: '內掃', grade: '一年級' },
 
           // 至善樓 12 班內掃
-          { id: 'in-zs-1f-1', shortLabel: '二機丙', classLabel: '二機丙', name: '二機丙 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-2f-1', shortLabel: '二機加', classLabel: '二機加', name: '二機加 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-1', shortLabel: '二室設', classLabel: '二室設', name: '二室設 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-1f-2', shortLabel: '二模丙', classLabel: '二模丙', name: '二模丙 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-2f-2', shortLabel: '二機乙', classLabel: '二機乙', name: '二機乙 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-2', shortLabel: '二建築', classLabel: '二建築', name: '二建築 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-1f-3', shortLabel: '二電修', classLabel: '二電修', name: '二電修 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-2f-3', shortLabel: '二機甲', classLabel: '二機甲', name: '二機甲 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-3', shortLabel: '二電乙', classLabel: '二電乙', name: '二電乙 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-1f-4', shortLabel: '二製圖', classLabel: '二製圖', name: '二製圖 教室（至善樓 1F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-2f-4', shortLabel: '二營造', classLabel: '二營造', name: '二營造 教室（至善樓 2F）', category: '內掃', grade: '二年級' },
-          { id: 'in-zs-3f-4', shortLabel: '二電甲', classLabel: '二電甲', name: '二電甲 教室（至善樓 3F）', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-1f-1', shortLabel: '二機丙', classLabel: '二機丙', name: '二機丙 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-1', shortLabel: '二機加', classLabel: '二機加', name: '二機加 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-1', shortLabel: '二室設', classLabel: '二室設', name: '二室設 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-1f-2', shortLabel: '二模丙', classLabel: '二模丙', name: '二模丙 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-2', shortLabel: '二機乙', classLabel: '二機乙', name: '二機乙 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-2', shortLabel: '二建築', classLabel: '二建築', name: '二建築 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-1f-3', shortLabel: '二電修', classLabel: '二電修', name: '二電修 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-3', shortLabel: '二機甲', classLabel: '二機甲', name: '二機甲 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-3', shortLabel: '二電乙', classLabel: '二電乙', name: '二電乙 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-1f-4', shortLabel: '二製圖', classLabel: '二製圖', name: '二製圖 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-2f-4', shortLabel: '二營造', classLabel: '二營造', name: '二營造 教室', category: '內掃', grade: '二年級' },
+          { id: 'in-zs-3f-4', shortLabel: '二電甲', classLabel: '二電甲', name: '二電甲 教室', category: '內掃', grade: '二年級' },
 
           // 力行樓 12 班內掃
-          { id: 'in-lx-1', shortLabel: '三室設', classLabel: '三室設', name: '三室設 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-2', shortLabel: '三建築', classLabel: '三建築', name: '三建築 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-3', shortLabel: '三營造', classLabel: '三營造', name: '三營造 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-4', shortLabel: '三機加', classLabel: '三機加', name: '三機加 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-5', shortLabel: '三電修', classLabel: '三電修', name: '三電修 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-6', shortLabel: '空', classLabel: '空', name: '空（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-7', shortLabel: '空', classLabel: '空', name: '空（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-8', shortLabel: '三機乙', classLabel: '三機乙', name: '三機乙 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-9', shortLabel: '三機甲', classLabel: '三機甲', name: '三機甲 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-10', shortLabel: '三製圖', classLabel: '三製圖', name: '三製圖 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-11', shortLabel: '三電乙', classLabel: '三電乙', name: '三電乙 教室（力行樓）', category: '內掃', grade: '三年級' },
-          { id: 'in-lx-12', shortLabel: '三電甲', classLabel: '三電甲', name: '三電甲 教室（力行樓）', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-1', shortLabel: '三室設', classLabel: '三室設', name: '三室設 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-2', shortLabel: '三建築', classLabel: '三建築', name: '三建築 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-3', shortLabel: '三營造', classLabel: '三營造', name: '三營造 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-4', shortLabel: '三機加', classLabel: '三機加', name: '三機加 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-5', shortLabel: '三電修', classLabel: '三電修', name: '三電修 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-6', shortLabel: '空', classLabel: '空', name: '空 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-7', shortLabel: '空', classLabel: '空', name: '空 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-8', shortLabel: '三機乙', classLabel: '三機乙', name: '三機乙 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-9', shortLabel: '三機甲', classLabel: '三機甲', name: '三機甲 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-10', shortLabel: '三製圖', classLabel: '三製圖', name: '三製圖 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-11', shortLabel: '三電乙', classLabel: '三電乙', name: '三電乙 教室', category: '內掃', grade: '三年級' },
+          { id: 'in-lx-12', shortLabel: '三電甲', classLabel: '三電甲', name: '三電甲 教室', category: '內掃', grade: '三年級' },
 
           // 至美樓廁所外掃 6 區
           { id: 'out-zm-t-3f-n', shortLabel: '一室設', classLabel: '一室設', name: '至美樓 3F 男廁（一室設）', category: '外掃', grade: '一年級' },
@@ -4609,7 +4631,7 @@
           { id: 'out-bot-activity', shortLabel: '三模乙', classLabel: '三模乙', name: '學生活動中心（三模乙）', category: '外掃', grade: '三年級' },
           { id: 'out-bot-driveway', shortLabel: '三室設', classLabel: '三室設', name: '大門車道（三室設）', category: '外掃', grade: '三年級' },
           { id: 'out-bot-garden', shortLabel: '三機加', classLabel: '三機加', name: '花園與映月池（三機加）', category: '外掃', grade: '三年級' },
-          { id: 'out-bot-ee', shortLabel: '二電甲', classLabel: '二電甲', name: '電機大樓（二電甲）', category: '外掃', grade: '二年級' },
+          { id: 'out-bot-ee', shortLabel: '二電乙', classLabel: '二電乙', name: '電機大樓（二電乙）', category: '外掃', grade: '二年級' },
           { id: 'out-bot-coop', shortLabel: '三電乙', classLabel: '三電乙', name: '合作社外側（三電乙）', category: '外掃', grade: '三年級' },
           { id: 'out-bot-comp', shortLabel: '二電修', classLabel: '二電修', name: '綜合大樓（二電修）', category: '外掃', grade: '二年級' },
           { id: 'out-bot-comp-east', shortLabel: '三電甲', classLabel: '三電甲', name: '綜合大樓東側（三電甲）', category: '外掃', grade: '三年級' },
@@ -5121,7 +5143,7 @@
               pairedOutTarget.shortLabel = nextVal;
               pairedOutTarget.classLabel = nextVal;
               pairedOutTarget.grade = '綜能科';
-              pairedOutTarget.name = `綜合職能學習區外掃（${nextVal}）`;
+              pairedOutTarget.name = `綜能科外掃(${nextVal})`;
             }
           }
           ensureClassAccountsInitialized();
@@ -6964,6 +6986,106 @@
         const qrCodeContainerRef = ref(null);
         let syncPushTimer = null;
 
+        // =====================================================================
+        // 系統瀏覽人數與即時線上人數統計（本機備援 + Firebase 跨裝置同步）
+        // =====================================================================
+        const totalPageViews = ref(1);
+        const onlineUserCount = ref(1);
+        const visitorSessionId = (() => {
+          try {
+            let sid = sessionStorage.getItem('ssivs_visitor_sid');
+            if (!sid) {
+              sid = 'vis_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+              sessionStorage.setItem('ssivs_visitor_sid', sid);
+            }
+            return sid;
+          } catch (e) {
+            return 'vis_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+          }
+        })();
+
+        function getFirebaseStatsBaseUrl() {
+          const cfg = cloudConfig.firebaseConfig;
+          if (!cfg || !cfg.databaseURL) return '';
+          const base = String(cfg.databaseURL).replace(/\/+$/, '');
+          const cleanPath = String(cloudConfig.firebaseSyncPath || 'ssivs-5f842').replace(/^\/+|\/+$/g, '');
+          return `${base}/${cleanPath}_stats`;
+        }
+
+        async function initAndHeartbeatTrafficStats(isInitialVisit = false) {
+          const localViewsKey = 'ssivs_local_total_views_v1';
+          const sessionCountedKey = 'ssivs_session_view_counted_v1';
+          let alreadyCountedInSession = false;
+          try {
+            alreadyCountedInSession = sessionStorage.getItem(sessionCountedKey) === '1';
+          } catch (e) {}
+
+          const shouldIncrement = isInitialVisit && !alreadyCountedInSession;
+          const statsBase = getFirebaseStatsBaseUrl();
+
+          if (!statsBase) {
+            try {
+              const saved = Number(localStorage.getItem(localViewsKey) || 0);
+              const nextVal = shouldIncrement ? saved + 1 : Math.max(1, saved);
+              localStorage.setItem(localViewsKey, String(nextVal));
+              if (shouldIncrement) sessionStorage.setItem(sessionCountedKey, '1');
+              totalPageViews.value = nextVal;
+            } catch (e) {
+              if (shouldIncrement) totalPageViews.value += 1;
+            }
+            onlineUserCount.value = 1;
+            return;
+          }
+
+          try {
+            const now = Date.now();
+            // 1. 更新累計瀏覽人數
+            const viewsRes = await fetch(`${statsBase}/totalViews.json`);
+            if (viewsRes.ok) {
+              const remoteViews = Number(await viewsRes.json()) || 0;
+              const localSaved = Number(localStorage.getItem(localViewsKey) || 0);
+              let currentViews = Math.max(remoteViews, localSaved);
+              if (shouldIncrement) {
+                currentViews += 1;
+                await fetch(`${statsBase}/totalViews.json`, {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(currentViews)
+                });
+                try {
+                  sessionStorage.setItem(sessionCountedKey, '1');
+                  localStorage.setItem(localViewsKey, String(currentViews));
+                } catch (e) {}
+              }
+              totalPageViews.value = Math.max(1, currentViews);
+            }
+
+            // 2. 更新目前分頁在線心跳並統計 45 秒內活躍線上人數
+            await fetch(`${statsBase}/online/${visitorSessionId}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(now)
+            });
+
+            const onlineRes = await fetch(`${statsBase}/online.json`);
+            if (onlineRes.ok) {
+              const onlineMap = (await onlineRes.json()) || {};
+              const activeThreshold = now - 45000;
+              let activeCount = 0;
+              Object.entries(onlineMap).forEach(([sid, ts]) => {
+                if (Number(ts || 0) >= activeThreshold) {
+                  activeCount += 1;
+                } else {
+                  fetch(`${statsBase}/online/${sid}.json`, { method: 'DELETE' }).catch(() => {});
+                }
+              });
+              onlineUserCount.value = Math.max(1, activeCount);
+            }
+          } catch (e) {
+            onlineUserCount.value = Math.max(1, onlineUserCount.value);
+          }
+        }
+
         const syncStatusBadgeText = computed(() => {
           if (syncStatus.value === 'synced') return syncProvider.value === 'firebase' ? 'Firebase 已同步' : '雲端已同步';
           if (syncStatus.value === 'syncing' || syncStatus.value === 'connecting') return '同步中...';
@@ -7179,7 +7301,45 @@ function getOrCreateSubFolder_(parent, folderName) {
             const legacyMapPatch = {
               'out-bot-arch': { old: '三建乙', next: '三營造', area: '建築大樓與實習工場' },
               'out-bot-driveway': { old: '三模丙', next: '三室設', area: '大門車道' },
-              'out-bot-garden': { old: '三圖乙', next: '三機加', area: '花園與映月池' }
+              'out-bot-garden': { old: '三圖乙', next: '三機加', area: '花園與映月池' },
+              'out-bot-ee': { old: '二電甲', next: '二電乙', area: '電機大樓' }
+            };
+            const legacySpecialNamePatch = {
+              'in-sp-1a': '一綜甲 教室',
+              'in-sp-2a': '二綜甲 教室',
+              'in-sp-3a': '三綜甲 教室',
+              'in-sp-2b': '二綜乙 教室',
+              'in-sp-3b': '三綜乙 教室',
+              'out-sp-1a': '綜能科外掃(一綜甲)',
+              'out-sp-2a': '綜能科外掃(二綜甲)',
+              'out-sp-3a': '綜能科外掃(三綜甲)',
+              'out-sp-1b': '綜能科外掃(空)',
+              'out-sp-2b': '綜能科外掃(二綜乙)',
+              'out-sp-3b': '綜能科外掃(三綜乙)',
+              'in-zm-3f-1': '一室設 教室',
+              'in-zm-2f-1': '一機加 教室',
+              'in-zm-1f-1': '一機丙 教室',
+              'in-zm-3f-2': '一建築 教室',
+              'in-zm-2f-2': '一機乙 教室',
+              'in-zm-1f-2': '一模丙 教室',
+              'in-zm-3f-3': '一電乙 教室',
+              'in-zm-2f-3': '一機甲 教室',
+              'in-zm-1f-3': '一電修 教室',
+              'in-zm-3f-4': '一電甲 教室',
+              'in-zm-2f-4': '一製圖 教室',
+              'in-zm-1f-4': '一營造 教室',
+              'in-zs-1f-1': '二機丙 教室',
+              'in-zs-2f-1': '二機加 教室',
+              'in-zs-3f-1': '二室設 教室',
+              'in-zs-1f-2': '二模丙 教室',
+              'in-zs-2f-2': '二機乙 教室',
+              'in-zs-3f-2': '二建築 教室',
+              'in-zs-1f-3': '二電修 教室',
+              'in-zs-2f-3': '二機甲 教室',
+              'in-zs-3f-3': '二電乙 教室',
+              'in-zs-1f-4': '二製圖 教室',
+              'in-zs-2f-4': '二營造 教室',
+              'in-zs-3f-4': '二電甲 教室'
             };
             if (state.customClassNames && typeof state.customClassNames === 'object') {
               Object.keys(state.customClassNames).forEach(tid => {
@@ -7187,19 +7347,98 @@ function getOrCreateSubFolder_(parent, folderName) {
                 const c = state.customClassNames[tid];
                 if (t && c) {
                   const patch = legacyMapPatch[tid];
-                  if (patch && c.shortLabel === patch.old) {
-                    t.shortLabel = patch.next;
-                    t.classLabel = patch.next;
-                    t.name = `${patch.area}（${patch.next}）`;
-                  } else {
-                    if (c.shortLabel) t.shortLabel = c.shortLabel;
-                    if (c.classLabel) t.classLabel = c.classLabel;
-                    if (c.roomLabel !== undefined) t.roomLabel = c.roomLabel;
-                    if (c.name) t.name = c.name;
+                  const isLegacyClass = patch && (c.shortLabel === patch.old || c.classLabel === patch.old);
+                  if (c.shortLabel) t.shortLabel = isLegacyClass ? patch.next : c.shortLabel;
+                  if (c.classLabel) t.classLabel = isLegacyClass ? patch.next : c.classLabel;
+                  if (c.roomLabel !== undefined) t.roomLabel = c.roomLabel;
+                  if (c.name) t.name = isLegacyClass ? `${patch.area}（${patch.next}）` : c.name;
+                  if (legacySpecialNamePatch[tid] && (/^[一二三][室圖綜建摸機電][甲乙丙]/.test(String(t.name || '').trim()) || String(t.name || '').includes('（綜合職能區）') || String(t.name || '').includes('綜能科外掃') || String(t.name || '').includes('綜合職能學習區外掃') || String(t.name || '').includes('教室（至美樓') || String(t.name || '').includes('教室（至善樓') || String(t.name || '').includes('教室（力行樓') || String(t.name || '').includes('教室(') || String(t.name || '').includes('空（力行樓'))) {
+                    t.name = legacySpecialNamePatch[tid];
+                  }
+                  const exactOldClassroomNames = {
+                    '一模甲教室(二電修)': '二電修 教室',
+                    '二模甲教室(二機甲)': '二機甲 教室',
+                    '三模甲教室(二電乙)': '二電乙 教室',
+                    '一模乙教室(二製圖)': '二製圖 教室',
+                    '二模乙教室(二營造)': '二營造 教室',
+                    '三模乙教室(二電甲)': '二電甲 教室'
+                  };
+                  const cleanCurName = String(t.name || '').replace(/（/g, '(').replace(/）/g, ')').replace(/\s+/g, '').trim();
+                  const normalizedOldMap = Object.fromEntries(
+                    Object.entries(exactOldClassroomNames).map(([k, v]) => [k.replace(/\s+/g, ''), v])
+                  );
+                  if (normalizedOldMap[cleanCurName]) {
+                    t.name = normalizedOldMap[cleanCurName];
+                    const nextCls = t.name.replace(/\s*教室$/, '').trim();
+                    t.shortLabel = nextCls;
+                    t.classLabel = nextCls;
                   }
                   t.grade = (String(t.id || '').startsWith('in-sp-') || String(t.id || '').startsWith('out-sp-'))
                     ? '綜能科'
                     : inferGradeFromClassLabel(t.classLabel, t.grade);
+                }
+              });
+            }
+            if (Array.isArray(records.value)) {
+              const recordNamePatch = {
+                '一模甲教室(二電修)': '二電修 教室',
+                '二模甲教室(二機甲)': '二機甲 教室',
+                '三模甲教室(二電乙)': '二電乙 教室',
+                '一模乙教室(二製圖)': '二製圖 教室',
+                '二模乙教室(二營造)': '二營造 教室',
+                '三模乙教室(二電甲)': '二電甲 教室',
+                '一綜甲 綜能科外掃': '綜能科外掃(一綜甲)',
+                '二綜甲 綜能科外掃': '綜能科外掃(二綜甲)',
+                '三綜甲 綜能科外掃': '綜能科外掃(三綜甲)',
+                '二綜乙 綜能科外掃': '綜能科外掃(二綜乙)',
+                '三綜乙 綜能科外掃': '綜能科外掃(三綜乙)',
+                '綜合職能學習區外掃(一綜甲)': '綜能科外掃(一綜甲)',
+                '綜合職能學習區外掃(二綜甲)': '綜能科外掃(二綜甲)',
+                '綜合職能學習區外掃(三綜甲)': '綜能科外掃(三綜甲)',
+                '綜合職能學習區外掃(二綜乙)': '綜能科外掃(二綜乙)',
+                '綜合職能學習區外掃(三綜乙)': '綜能科外掃(三綜乙)'
+              };
+              const normalizedRecordPatch = Object.fromEntries(
+                Object.entries(recordNamePatch).map(([k, v]) => [k.replace(/\s+/g, ''), v])
+              );
+              records.value.forEach(r => {
+                if (!r) return;
+                const cleanRecTarget = String(r.targetName || '').replace(/（/g, '(').replace(/）/g, ')').replace(/\s+/g, '').trim();
+                if (normalizedRecordPatch[cleanRecTarget]) {
+                  r.targetName = normalizedRecordPatch[cleanRecTarget];
+                  const nextCls = r.targetName.startsWith('綜能科外掃(')
+                    ? r.targetName.replace(/^綜能科外掃\(|\)$/g, '').trim()
+                    : r.targetName.replace(/\s*教室$/, '').trim();
+                  r.classLabel = nextCls;
+                  r.grade = r.targetName.startsWith('綜能科外掃(') ? '綜能科' : inferGradeFromClassLabel(nextCls, r.grade);
+                }
+              });
+            }
+            if (Array.isArray(records.value)) {
+              const recordNamePatch = {
+                '一模甲教室(二電修)': '二電修 教室',
+                '二模甲教室(二機甲)': '二機甲 教室',
+                '三模甲教室(二電乙)': '二電乙 教室',
+                '一模乙教室(二製圖)': '二製圖 教室',
+                '二模乙教室(二營造)': '二營造 教室',
+                '三模乙教室(二電甲)': '二電甲 教室',
+                '綜合職能學習區外掃(一綜甲)': '一綜甲 綜能科外掃',
+                '綜合職能學習區外掃(二綜甲)': '二綜甲 綜能科外掃',
+                '綜合職能學習區外掃(三綜甲)': '三綜甲 綜能科外掃',
+                '綜合職能學習區外掃(二綜乙)': '二綜乙 綜能科外掃',
+                '綜合職能學習區外掃(三綜乙)': '三綜乙 綜能科外掃'
+              };
+              const normalizedRecordPatch = Object.fromEntries(
+                Object.entries(recordNamePatch).map(([k, v]) => [k.replace(/\s+/g, ''), v])
+              );
+              records.value.forEach(r => {
+                if (!r) return;
+                const cleanRecTarget = String(r.targetName || '').replace(/（/g, '(').replace(/）/g, ')').replace(/\s+/g, '').trim();
+                if (normalizedRecordPatch[cleanRecTarget]) {
+                  r.targetName = normalizedRecordPatch[cleanRecTarget];
+                  const nextCls = r.targetName.replace(/\s*教室$/, '').trim();
+                  r.classLabel = nextCls;
+                  r.grade = inferGradeFromClassLabel(nextCls, r.grade);
                 }
               });
             }
@@ -7507,9 +7746,24 @@ function getOrCreateSubFolder_(parent, folderName) {
             pullFromGas();
           }
 
+          initAndHeartbeatTrafficStats(true);
+
+          window.addEventListener('beforeunload', () => {
+            const statsBase = getFirebaseStatsBaseUrl();
+            if (statsBase && navigator.sendBeacon) {
+              try {
+                fetch(`${statsBase}/online/${visitorSessionId}.json`, { method: 'DELETE', keepalive: true });
+              } catch (e) {}
+            }
+          });
+
           setInterval(() => {
             syncTimeSlotWithRealTime(new Date());
           }, 30000);
+
+          setInterval(() => {
+            initAndHeartbeatTrafficStats(false);
+          }, 15000);
 
           setInterval(() => {
             if (getFirebaseRestEndpoint() && syncStatus.value !== 'syncing' && !isEditingTeamMemberField.value && !hasPendingLocalSettings.value) {
@@ -7538,6 +7792,8 @@ function getOrCreateSubFolder_(parent, folderName) {
           syncStatusBadgeText,
           lastSyncedTimeDisplay,
           syncErrorDetail,
+          totalPageViews,
+          onlineUserCount,
           requestEnterInspectorTab,
 
           // 衛糾驗證與負責區域
